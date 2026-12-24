@@ -883,7 +883,7 @@
         .reveal {
             opacity: 0;
             transform: translateY(40px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
+            transition: opacity 0.5s ease, transform 0.5s ease;
         }
 
         .reveal.visible {
@@ -2113,6 +2113,10 @@
             pointer-events: none;
             z-index: 9997;
         }
+        /* Interaction polish */
+        section[id] { scroll-margin-top: 80px; }
+        a:focus-visible, button:focus-visible, .chrono-node:focus-visible { outline: 2px solid #4da8ff; outline-offset: 5px; }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal, .section-title .word { opacity: 1 !important; transform: none !important; transition: none !important; } }
     </style>
 </head>
 <body>
@@ -2296,7 +2300,7 @@
             <div class="reveal">
                 <div class="section-label">The Full Story</div>
                 <h2 class="section-title">A decade of building.</h2>
-                <p class="section-desc">Hover over each era to explore the key moments that shaped who I am.</p>
+                <p class="section-desc">Hover or select each era to explore the key moments that shaped who I am.</p>
             </div>
             <div class="chrono-graph reveal" id="chronoGraph">
                 <div class="chrono-track">
@@ -3005,7 +3009,7 @@
                 if (entry.isIntersecting) {
                     const words = entry.target.querySelectorAll('.word');
                     words.forEach((word, i) => {
-                        setTimeout(() => word.classList.add('visible'), i * 80);
+                        setTimeout(() => word.classList.add('visible'), i * 35);
                     });
                     wordObserver.unobserve(entry.target);
                 }
@@ -3120,6 +3124,11 @@
         chronoNodes.forEach(node => {
             node.addEventListener('click', () => setActiveEra(node.dataset.era));
             node.addEventListener('mouseenter', () => setActiveEra(node.dataset.era));
+            node.tabIndex = 0;
+            node.setAttribute('role', 'button');
+            node.setAttribute('aria-label', 'Show ' + node.dataset.year + ' journey');
+            node.addEventListener('focus', () => { if (chronoCycleTimer) clearInterval(chronoCycleTimer); });
+            node.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); node.click(); } });
         });
 
         // Auto-cycle when section is in view
@@ -3131,6 +3140,7 @@
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     // Start auto-cycle
+                    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
                     currentEraIdx = 0;
                     setActiveEra(eras[0]);
                     chronoCycleTimer = setInterval(() => {
