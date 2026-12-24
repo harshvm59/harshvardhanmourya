@@ -2189,8 +2189,8 @@
         }
         #experience .hvm-trajectory {
             --hvm-violet: #6248b1;
-            margin: clamp(3rem, 5vw, 4rem) 0 0;
-            padding-top: clamp(2rem, 4vw, 3rem);
+            margin: clamp(3rem, 6vw, 5rem) 0 0;
+            padding-top: clamp(2.25rem, 4.5vw, 3.5rem);
             border-top: 1px solid var(--border-subtle);
             font-family: var(--font-body);
             color: var(--text-primary);
@@ -2198,13 +2198,13 @@
         #experience .hvm-trajectory figcaption > p {
             font: 600 .85rem/1.6 var(--font-heading);
             text-transform: uppercase;
-            letter-spacing: 3px;
+            letter-spacing: .15em;
             color: var(--text-muted);
             margin-bottom: .75rem;
         }
         #experience .hvm-trajectory h3 {
-            font: 700 clamp(1.65rem, 3.2vw, 2.625rem)/1.1 var(--font-heading);
-            letter-spacing: -.035em;
+            font: 700 clamp(1.75rem, 3.6vw, 2.875rem)/1.1 var(--font-heading);
+            letter-spacing: -.04em;
             text-wrap: balance;
         }
         #experience .hvm-trajectory h3 span { color: var(--accent); }
@@ -2213,18 +2213,33 @@
             width: 100%;
             height: auto;
             font-family: var(--font-body);
-            margin: 1.25rem 0 2rem;
+            margin: clamp(2.25rem, 4vw, 3.25rem) 0 clamp(1.75rem, 3vw, 2.5rem);
         }
-        /* A reading order, independent of the year scale above. */
-        #experience .hvm-trajectory .hvm-phases {
+        /* The summary sits outside the time axis. Only the phases imply an order. */
+        #experience .hvm-trajectory .hvm-summary {
+            --hvm-label-width: clamp(12rem, 18vw, 14.5rem);
+            display: grid;
+            grid-template-columns: var(--hvm-label-width) minmax(0, 1fr);
+            align-items: center;
+            padding: 0 clamp(1.25rem, 2.5vw, 2rem);
+            border: 1px solid rgba(29, 41, 57, .07);
+            border-radius: 1.25rem;
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font: 500 clamp(.9375rem, 1.25vw, 1rem)/1.5 var(--font-body);
+            overflow-wrap: anywhere;
+        }
+        #experience .hvm-summary .hvm-row-label {
+            font-weight: 600;
+            letter-spacing: -.015em;
+            color: var(--text-primary);
+        }
+        #experience .hvm-summary .hvm-phases {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 1rem;
-            margin: 0 7% 2rem 19%;
-            color: var(--text-secondary);
-            font: 550 clamp(.9375rem, 1.25vw, 1rem)/1.5 var(--font-body);
-            overflow-wrap: anywhere;
+            gap: .625rem;
+            padding-block: 1.25rem;
         }
         #experience .hvm-phases .hvm-college-years {
             margin-inline-start: .35rem;
@@ -2236,17 +2251,61 @@
             font-size: 1.25rem;
             font-weight: 400;
         }
+        #experience .hvm-summary .hvm-personal {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: .75rem clamp(2rem, 5vw, 4.5rem);
+            border-top: 1px solid var(--border-subtle);
+            padding-block: 1.375rem;
+        }
+        #experience .hvm-personal dt {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            color: var(--hvm-violet);
+            font-weight: 550;
+            font-variant-numeric: tabular-nums;
+        }
+        #experience .hvm-personal .hvm-row-label { width: var(--hvm-label-width); }
+        #experience .hvm-personal svg {
+            width: clamp(5rem, 11vw, 9rem);
+            height: 1.25rem;
+            margin-inline-start: 2rem;
+        }
+        #experience .hvm-personal dd {
+            position: relative;
+            padding-inline-start: 1.125rem;
+        }
+        #experience .hvm-personal dd::before {
+            content: "";
+            position: absolute;
+            inset: .48em auto auto 0;
+            width: .55em;
+            height: .55em;
+            border-radius: 50%;
+            border: 2px solid var(--hvm-violet);
+        }
         @media not all and (min-width: 60em) {
-            #experience .hvm-trajectory .hvm-phases {
+            #experience .hvm-trajectory figcaption,
+            #experience .hvm-trajectory .hvm-summary,
+            #experience .hvm-trajectory .hvm-interest {
+                max-width: 30rem;
+                margin-inline: auto;
+            }
+            #experience .hvm-trajectory .hvm-summary {
+                display: block;
+                padding: 1.25rem clamp(.875rem, 4.5vw, 1.5rem);
+                border-radius: 1rem;
+            }
+            #experience .hvm-summary .hvm-phases {
                 flex-direction: column;
                 align-items: stretch;
-                gap: .625rem;
-                max-width: 30rem;
-                margin: 0 auto 1.5rem;
-                padding-top: 1.25rem;
-                border-top: 1px solid var(--border-subtle);
+                padding-block: .75rem 1.25rem;
             }
-            #experience .hvm-phases .hvm-phase-arrow { display: none; }
+            #experience .hvm-phases .hvm-phase-arrow,
+            #experience .hvm-personal svg { display: none; }
             #experience .hvm-phases [role="listitem"] {
                 position: relative;
                 padding-inline-start: 1.125rem;
@@ -2260,19 +2319,30 @@
                 border-radius: 50%;
                 background: var(--accent);
             }
+            #experience .hvm-summary .hvm-personal {
+                padding-block: 1.25rem 0;
+                column-gap: 1.5rem;
+            }
+            #experience .hvm-personal dt { flex-basis: 100%; gap: .25rem .75rem; }
+            #experience .hvm-personal .hvm-row-label { width: auto; }
         }
         #experience .hvm-trajectory .hvm-interest {
             display: flex;
             align-items: center;
             gap: 1rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid var(--border-subtle);
+            padding-top: 2rem;
             color: var(--text-secondary);
             line-height: 1.5;
-            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            font-size: clamp(1rem, 1.4vw, 1.125rem);
         }
-        #experience .hvm-trajectory .hvm-interest svg { flex: none; width: 2.25rem; height: 2.25rem; }
-        #experience .hvm-trajectory .hvm-interest strong { color: var(--accent); font-weight: 600; }
+        #experience .hvm-trajectory .hvm-interest svg { flex: none; width: 2rem; height: 2rem; }
+        #experience .hvm-trajectory .hvm-interest span { text-wrap: balance; }
+        #experience .hvm-trajectory .hvm-interest strong {
+            display: inline-block;
+            overflow-wrap: anywhere;
+            color: var(--accent);
+            font-weight: 600;
+        }
         #experience .hvm-trajectory .hvm-rail { display: none; }
         #experience .hvm-trajectory ol { list-style: none; }
         #experience .hvm-trajectory li { overflow-wrap: anywhere; }
@@ -2309,7 +2379,7 @@
             #experience .hvm-trajectory .hvm-sequence {
                 position: relative;
                 max-width: 30rem;
-                margin: .75rem auto;
+                margin: 1rem auto;
                 line-height: 1.35;
             }
             #experience .hvm-trajectory .hvm-rail {
@@ -2326,11 +2396,13 @@
                 align-items: center;
             }
             #experience .hvm-trajectory li { grid-column: 1; grid-row: var(--hvm-row); position: relative; top: var(--hvm-offset, 0); }
-            #experience .hvm-trajectory .hvm-interest { gap: .75rem; padding-top: 1.25rem; }
+            #experience .hvm-trajectory .hvm-interest { gap: .75rem; padding-top: 1.5rem; }
         }
         /* A flowing, text-only fallback for high contrast, very narrow screens and text zoom. */
         @media (max-width: 19.999em), (forced-colors: active) {
-            #experience .hvm-trajectory .hvm-wide, #experience .hvm-trajectory .hvm-rail { display: none; }
+            #experience .hvm-trajectory .hvm-wide,
+            #experience .hvm-trajectory .hvm-rail,
+            #experience .hvm-personal svg { display: none; }
             #experience .hvm-trajectory .hvm-sequence {
                 position: static;
                 width: auto;
@@ -2662,14 +2734,14 @@
                         <path d="M200 296V480 M360 310V331 M360 417V480 M520 285V480 M680 268V480 M840 340V480 M1000 353V480 M1160 133V480"/>
                     </g>
                     <g stroke-linecap="round" stroke-linejoin="round">
-                        <g stroke="#3588df" opacity=".45" stroke-width="1.2">
+                        <g stroke="#3588df" opacity=".30" stroke-width="1.2">
                             <use href="#hvm-silk-a"/>
                             <use href="#hvm-silk-a" transform="translate(40 336) skewY(-.45) scale(1 .963) translate(-40 -336)"/>
                             <use href="#hvm-silk-a" transform="translate(40 336) skewY(-.91) scale(1 .925) translate(-40 -336)"/>
                             <use href="#hvm-silk-a" transform="translate(40 336) skewY(-1.36) scale(1 .888) translate(-40 -336)"/>
                             <use href="#hvm-silk-a" transform="translate(40 336) skewY(-1.82) scale(1 .85) translate(-40 -336)"/>
                         </g>
-                        <g stroke="#8069ce" opacity=".48" stroke-width="1.15">
+                        <g stroke="#8069ce" opacity=".33" stroke-width="1.15">
                             <use href="#hvm-silk-b"/>
                             <use href="#hvm-silk-b" transform="translate(40 336) skewY(.65) scale(1 1.054) translate(-40 -336)"/>
                             <use href="#hvm-silk-b" transform="translate(40 336) skewY(1.3) scale(1 1.107) translate(-40 -336)"/>
@@ -2678,7 +2750,7 @@
                         </g>
                         <path stroke="url(#hvm-ink)" stroke-width="4" d="M40 336 C94 322 146 294 200 278 S301 255 360 269 S468 286 520 262 Q560 249 600 229 C660 199 686 184 760 191 C793 194 815 199 840 194 C905 181 922 148 1000 140 S1088 149 1160 99"/>
                         <g stroke="#8ca4c2" stroke-width="1.5">
-                            <path d="M40 350V379 M200 266V205 M520 249C520 205 466 217 466 172 M600 216V142 M600 242V318 M760 178C760 141 735 141 735 107 M840 181C840 137 888 145 888 104 M1000 154C1000 201 1036 188 1036 233 M1160 70V56"/>
+                            <path d="M40 350V379 M200 266V205 M520 249C520 205 466 217 466 172 M600 216V142 M600 242V318 M760 178C760 141 735 141 735 107 M840 181C840 153 888 153 888 121 M1000 154C1000 201 1036 188 1036 233 M1160 70V56"/>
                         </g>
                         <g stroke="#7055c4" stroke-width="1.6">
                             <path d="M360 340V349H440V340"/>
@@ -2745,10 +2817,10 @@
                             </linearGradient>
                             <path id="hvm-filament" d="M62 80 C89 230 35 320 56 453 S95 651 61 765 S92 1000 64 1200"/>
                         </defs>
-                        <g stroke="#659dd8" stroke-width=".9" opacity=".6">
+                        <g stroke="#659dd8" stroke-width=".9" opacity=".42">
                             <use href="#hvm-filament"/><use href="#hvm-filament" x="2"/><use href="#hvm-filament" x="4"/>
                         </g>
-                        <g stroke="#9e89df" stroke-width=".9" opacity=".65">
+                        <g stroke="#9e89df" stroke-width=".9" opacity=".46">
                             <path d="M62 80C30 208 81 359 73 478S48 612 65 763S39 1073 64 1200"/>
                             <path d="M62 80C37 208 86 359 75 478S42 612 62 763S47 1073 64 1200"/>
                             <path d="M62 80C43 208 91 359 77 478S36 612 59 763S55 1073 64 1200"/>
@@ -2782,12 +2854,27 @@
                         <li style="--hvm-row:15/17"><span>From 2026</span><b>Generalist</b></li>
                     </ol>
                 </div>
-                <div class="hvm-phases" role="list" aria-label="Journey phases">
-                    <div role="listitem">College student phase <span class="hvm-college-years">2014–18</span></div>
-                    <span class="hvm-phase-arrow" aria-hidden="true">&rarr;</span>
-                    <div role="listitem">Initial professional phase</div>
-                    <span class="hvm-phase-arrow" aria-hidden="true">&rarr;</span>
-                    <div role="listitem">Mid professional phase</div>
+                <div class="hvm-summary">
+                    <span class="hvm-row-label" aria-hidden="true">Journey phases</span>
+                    <div class="hvm-phases" role="list" aria-label="Journey phases">
+                        <div role="listitem">College student phase <span class="hvm-college-years">2014–18</span></div>
+                        <span class="hvm-phase-arrow" aria-hidden="true">&rarr;</span>
+                        <div role="listitem">Initial professional phase</div>
+                        <span class="hvm-phase-arrow" aria-hidden="true">&rarr;</span>
+                        <div role="listitem">Mid professional phase</div>
+                    </div>
+                    <dl class="hvm-personal">
+                        <dt>
+                            <span class="hvm-row-label">Personal development</span>
+                            <span>2024–26</span>
+                            <svg viewBox="0 0 144 20" fill="none" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+                                <path d="M1 8C54 -7 90 23 143 8" stroke="var(--hvm-violet)" opacity=".52"/>
+                                <path d="M1 12C54 -3 90 27 143 12" stroke="var(--accent)" opacity=".46"/>
+                            </svg>
+                        </dt>
+                        <dd>US stocks</dd>
+                        <dd>AI skill-building</dd>
+                    </dl>
                 </div>
                 <p class="hvm-interest">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
