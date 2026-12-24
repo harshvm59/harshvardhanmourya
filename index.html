@@ -98,7 +98,7 @@
         }
 
         html {
-            scroll-behavior: smooth;
+            scroll-behavior: auto;
             scrollbar-width: thin;
             scrollbar-color: rgba(255, 255, 255, 0.2) var(--bg-primary);
         }
@@ -204,7 +204,7 @@
             right: 0;
             z-index: 1000;
             padding: 20px 0;
-            transition: all 0.4s ease;
+            transition: padding 180ms ease-out;
             backdrop-filter: blur(0px);
         }
 
@@ -283,7 +283,7 @@
            ============================================ */
         .hero {
             min-height: auto;
-            padding: 180px 0 100px;
+            padding: 180px 0 48px;
             display: flex;
             align-items: center;
             position: relative;
@@ -337,7 +337,7 @@
             height: 8px;
             background: #30d158;
             border-radius: 50%;
-            animation: pulse 2s ease-in-out infinite;
+            animation: pulse 3.6s ease-in-out 1.2s infinite;
         }
 
         @keyframes pulse {
@@ -371,12 +371,12 @@
             background: var(--text-primary);
             margin-left: 2px;
             vertical-align: text-bottom;
-            animation: blink 1s step-end infinite;
+            animation: blink 1.45s ease-in-out infinite;
         }
 
         @keyframes blink {
             0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
+            48%, 56% { opacity: .14; }
         }
 
         .hero-tagline {
@@ -500,18 +500,10 @@
             margin-bottom: 20px;
         }
 
-        /* Word-by-word reveal for section titles */
+        /* Preserve the existing word spacing without a second layer of stagger. */
         .section-title .word {
             display: inline-block;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.5s ease, transform 0.5s ease;
             margin-right: 0.25em;
-        }
-
-        .section-title .word.visible {
-            opacity: 1;
-            transform: translateY(0);
         }
 
         .section-desc {
@@ -521,21 +513,21 @@
             margin-bottom: 40px;
         }
 
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 0.5s ease, transform 0.5s ease;
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
+        @media (prefers-reduced-motion: no-preference) {
+            .reveal.visible {
+                animation: hvm-arrive 220ms cubic-bezier(.2,.7,.25,1);
+            }
+            @keyframes hvm-arrive {
+                from { opacity: .86; translate: 0 5px; }
+                to { opacity: 1; translate: 0 0; }
+            }
         }
 
         /* ============================================
            ABOUT SECTION
            ============================================ */
         .about {
+            padding-top: 40px;
             background: var(--bg-secondary);
         }
 
@@ -562,7 +554,7 @@
         .about-avatar {
             display: flex;
             justify-content: center;
-            margin-bottom: 32px;
+            margin-bottom: 20px;
         }
 
         .avatar-ring {
@@ -905,7 +897,7 @@
 
         .testimonial-track {
             display: flex;
-            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 360ms cubic-bezier(.22,.7,.25,1);
         }
 
         .testimonial-slide {
@@ -1140,7 +1132,7 @@
             background: rgba(255, 255, 255, 0.4);
             transform: translateY(-50%);
             width: 0%;
-            transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: width 245ms cubic-bezier(.2,.7,.25,1);
         }
 
         .chrono-node {
@@ -1162,7 +1154,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: all 190ms cubic-bezier(0.22, 1, 0.36, 1);
             overflow: hidden;
         }
 
@@ -1171,7 +1163,7 @@
             height: 8px;
             border-radius: 50%;
             background: var(--text-muted);
-            transition: all 0.4s;
+            transition: all 190ms;
         }
 
         /* Timeline logo images */
@@ -1180,7 +1172,7 @@
             height: 26px;
             object-fit: contain;
             opacity: 0.5;
-            transition: all 0.4s;
+            transition: all 190ms;
             border-radius: 0;
         }
         .chrono-logo.invert { filter: brightness(0) invert(1); }
@@ -1188,11 +1180,11 @@
             width: 22px;
             height: 22px;
             opacity: 0.5;
-            transition: all 0.4s;
+            transition: all 190ms;
         }
         .chrono-logo-svg path,
         .chrono-logo-svg rect,
-        .chrono-logo-svg circle { transition: fill 0.4s; }
+        .chrono-logo-svg circle { transition: fill 190ms; }
 
         .chrono-node:hover .chrono-dot-wrap,
         .chrono-node.active .chrono-dot-wrap {
@@ -1236,7 +1228,7 @@
         }
 
         .chrono-node.active .chrono-dot-inner {
-            animation: pulse 2s ease-in-out infinite;
+            animation: pulse 3.6s ease-in-out infinite;
         }
 
         .chrono-year {
@@ -1244,7 +1236,7 @@
             font-size: 0.8rem;
             font-weight: 700;
             color: var(--text-muted);
-            transition: color 0.3s;
+            transition: color 180ms;
         }
 
         .chrono-node:hover .chrono-year,
@@ -1584,7 +1576,7 @@
             /* Hero — compact for mobile */
             .hero {
                 min-height: auto;
-                padding: 120px 0 60px;
+                padding: 120px 0 32px;
             }
             .hero .container { padding: 0 20px; }
             .hero-content { max-width: 100%; }
@@ -1616,6 +1608,7 @@
             .section-divider { margin-bottom: 24px; }
 
             /* About */
+            .about { padding-top: 28px; }
             .about-grid {
                 grid-template-columns: 1fr;
                 gap: 28px;
@@ -1628,7 +1621,7 @@
 
             /* Avatar */
             .avatar-ring { width: 80px; height: 80px; }
-            .about-avatar { margin-bottom: 20px; }
+            .about-avatar { margin-bottom: 14px; }
 
             /* Timeline tags */
             .timeline-tags { gap: 6px; }
@@ -1730,8 +1723,7 @@
         }
         /* Interaction polish */
         section[id] { scroll-margin-top: 80px; }
-        a:focus-visible, button:focus-visible, .chrono-node:focus-visible { outline: 2px solid #4da8ff; outline-offset: 5px; }
-        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal, .section-title .word { opacity: 1 !important; transform: none !important; transition: none !important; } }
+        a:focus-visible, button:focus-visible, .chrono-node:focus-visible, .nav-hamburger:focus-visible { outline: 2px solid #4da8ff; outline-offset: 5px; }
     /* Editorial light palette */
         :root { --bg-primary: #f7f9fc; --bg-secondary: #eaf1f9; --bg-card: #ffffff; --text-primary: #1d2939; --text-secondary: #46566b; --text-muted: #607084; --accent: #0066cc; --accent-glow: transparent; --gradient-1: linear-gradient(135deg, #0066cc, #7055c4); --gradient-2: linear-gradient(135deg, #245f99, #7055c4); --gradient-3: linear-gradient(135deg, #1d2939, #52677f); --font-heading: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; --font-body: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; --border-subtle: rgba(29, 41, 57, 0.12); }
         body::after, .cursor-dot, .cursor-ring { display: none !important; }
@@ -1764,7 +1756,7 @@
         #sidehustles .project-card:nth-child(1) .project-metric { color: #0066cc !important; }
         #sidehustles .project-card:nth-child(2) .project-metric { color: #167046 !important; }
         #sidehustles .project-card:nth-child(3) .project-metric { color: #8a5b00 !important; }
-        a:focus-visible, button:focus-visible { outline-color: #1d2939; }
+        a:focus-visible, button:focus-visible, .nav-hamburger:focus-visible { outline-color: #1d2939; }
         /* The text is the resting state, even when scripts or canvas are unavailable. */
         #hero .hero-content { width: 100%; min-width: 0; }
         #heroName .hero-line {
@@ -1782,36 +1774,26 @@
                 background-clip: text;
                 color: transparent;
             }
-            #hero[data-signal] #heroName .hero-line {
-                background-image: linear-gradient(90deg, transparent calc(var(--edge) - 6px),
-                    #fff calc(var(--edge) + 6px)), var(--gradient-1);
-            }
         }
 
-        /* The field is inside the hero, below all content and controls. */
-        #hero[data-signal] { --edge: calc(50% + var(--hvm-sweep)); }
-        #hero .hvm-signal, #hero[data-signal]::before {
+        /* Only the name animates. The live gradient, content and controls never move. */
+        #hero .hvm-signal {
             position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
             pointer-events: none;
             z-index: 1;
         }
-        #hero .hvm-signal { left: 50%; transform: translateX(-50%); }
-        #hero[data-signal]::before {
-            content: "";
-            inset: 0;
-            background: linear-gradient(90deg, transparent calc(var(--edge) - 12%),
-                #000 calc(var(--edge) + 12%));
-        }
-        #hero[data-signal]::after { display: none; }
-        #hero[data-signal] #heroName { opacity: var(--hvm-type); }
-        #hero[data-signal] :is(.hero-badge, .hero-accent, .hero-typing, .hero-tagline, .hero-metrics) {
-            opacity: var(--hvm-copy);
-        }
-        #hero[data-signal] :is(.btn-secondary, .social-icon) { background-color: var(--bg-primary); }
+        #hero[data-signal] #heroName { opacity: var(--hvm-type, 1); }
+        #hero[data-signal] .hero-badge .dot,
+        #hero[data-signal] .hero-typing .cursor { animation: none; }
+        #hero[data-signal] .hero-typing .cursor { opacity: 0; }
+
         @media (prefers-reduced-motion: reduce), (forced-colors: active), print {
-            #hero .hvm-signal, #hero[data-signal]::before, #hero .cursor { display: none; }
-            #hero .hero-badge .dot { animation: none; }
-            #hero[data-signal] { --hvm-sweep: 100vw !important; --hvm-type: 1 !important; --hvm-copy: 1 !important; }
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            #hero .hvm-signal, #hero .cursor { display: none; }
+            #hero[data-signal] #heroName, #typed-text { opacity: 1 !important; }
+            .reveal, .section-title .word { opacity: 1 !important; transform: none !important; }
         }
         @media (forced-colors: active), print {
             #heroName .hero-line { background: none; color: CanvasText; }
@@ -1841,11 +1823,11 @@
         @media (prefers-reduced-motion: no-preference) {
             /* Losing .active cancels the entrance immediately, even during rapid changes. */
             #experience #chronoGraph > #chronoDetail > .chrono-card.active > * {
-                animation: hvm-journey-enter 180ms ease-out;
+                animation: hvm-journey-enter 170ms cubic-bezier(.2,.7,.25,1);
             }
             @keyframes hvm-journey-enter {
-                from { opacity: 0; }
-                to { opacity: 1; }
+                from { opacity: .62; translate: 0 2px; }
+                to { opacity: 1; translate: 0 0; }
             }
         }
         #experience .hvm-trajectory {
@@ -2240,7 +2222,8 @@
         if (quiet.matches) return;
 
         const layer = document.createElement('canvas');
-        const events = ['pointerdown', 'keydown', 'focusin', 'scroll', 'resize', 'pagehide'];
+        const events = ['pointerdown', 'touchstart', 'wheel', 'keydown', 'focusin',
+            'scroll', 'resize', 'hashchange', 'pagehide', 'beforeprint'];
         let raf, timeout, stopped = false;
         function finish() {
             if (stopped) return;
@@ -2249,7 +2232,7 @@
             clearTimeout(timeout);
             layer.remove();
             hero.removeAttribute('data-signal');
-            for (const key of ['--hvm-sweep', '--hvm-type', '--hvm-copy']) hero.style.removeProperty(key);
+            name.style.removeProperty('--hvm-type');
             for (const type of events) window.removeEventListener(type, finish, true);
             document.removeEventListener('visibilitychange', finish);
             quiet.removeEventListener?.('change', finish);
@@ -2272,6 +2255,7 @@
                 if ('letterSpacing' in pen) pen.letterSpacing = font.letterSpacing;
                 const text = line.textContent;
                 const m = pen.measureText(text);
+                if (!m.width) return [];
                 const baseline = (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 || size * .36;
                 pen.translate((width - r.width) / 2, r.top - box.top + 4 + r.height / 2 + baseline);
                 pen.scale(r.width / m.width, 1);
@@ -2279,7 +2263,7 @@
                 pen.restore();
             }
             const pixels = pen.getImageData(0, 0, mask.width, mask.height).data;
-            const step = Math.max(1.25, size * .031);
+            const step = Math.max(1.35, size * .039);
             const points = [];
             for (let y = .5; y < mask.height; y += step) {
                 for (let x = .5; x < width; x += step) {
@@ -2295,12 +2279,14 @@
             const bounds = hero.getBoundingClientRect();
             const size = parseFloat(getComputedStyle(name).fontSize);
             if (!box.height || !size || box.top >= innerHeight || box.bottom <= 0 || size > 150) return;
-            const w = Math.min(1800, Math.floor(bounds.width));
-            const h = Math.ceil(Math.max(220, size * 5));
+            // Bound the working surface to the two text lines, including a little overscan.
+            const w = Math.min(Math.ceil(bounds.width), Math.ceil(size * 12));
+            const h = Math.ceil(box.height + Math.min(22, size * .32));
             const dots = targets(box, w, h, size);
+            if (!dots.length) return;
             const ctx = layer.getContext('2d');
-            if (!ctx || !dots.length) return;
-            const ratio = Math.min(devicePixelRatio || 1, 2, Math.sqrt(1800000 / (w * h)));
+            if (!ctx) return;
+            const ratio = Math.min(devicePixelRatio || 1, 2, Math.sqrt(1000000 / (w * h)));
             layer.width = Math.round(w * ratio);
             layer.height = Math.round(h * ratio);
             layer.className = 'hvm-signal';
@@ -2309,106 +2295,80 @@
             layer.style.height = h + 'px';
             layer.style.top = (box.top - bounds.top + (box.height - h) / 2) + 'px';
             ctx.scale(layer.width / w, layer.height / h);
+
             const ease = (a, b, v) => {
                 const t = Math.min(1, Math.max(0, (v - a) / (b - a)));
                 return t * t * (3 - 2 * t);
             };
-            const mid = h / 2, span = Math.min(w * .49, size * 7.2);
-            const pitch = Math.max(2.4, size * .047);
-            const count = Math.floor(span * 2 / pitch);
+            const mid = h / 2, span = Math.min(w * .485, size * 5.35);
+            const pitch = Math.max(2.65, size * .056);
+            const count = Math.max(2, Math.floor(2 * span / pitch));
+            // Repeatable spacing keeps the signal calm across reloads. No per-frame randomness.
+            const noise = i => {
+                const v = Math.sin(i * 12.9898 + 4.7) * 43758.5453;
+                return v - Math.floor(v);
+            };
             const columns = Array.from({length: count}, (_, i) => {
                 const u = (i + .5) * 2 / count - 1;
-                return { x: w / 2 + u * span, u, fade: Math.pow(1 - u * u, 2),
-                    seed: Math.random(), y: mid, amplitude: 0 };
+                return { x: w / 2 + u * span, u, fade: (1 - u * u) ** 2,
+                    seed: noise(i), y: mid, amplitude: 0 };
             });
-            for (const p of dots) {
-                const u = .5 + (p.x - w / 2) / (2 * span);
-                const spread = .5 + (u - .5) * 1.06 + (Math.random() - .5) * .12;
-                p.column = columns[Math.max(0, Math.min(count - 1, Math.floor(spread * count)))];
-                p.offset = 2 * Math.random() - 1;
-                p.bright = .35 + Math.random() * .65;
-                p.delay = 200 + 290 * u + Math.random() * 200;
-            }
+            dots.forEach((p, i) => {
+                const u = (p.x - w / 2) / span;
+                const position = .5 + u * .51 + (noise(3*i) - .5) * .085;
+                p.column = columns[Math.max(0, Math.min(count - 1, Math.floor(position * count)))];
+                p.offset = noise(3*i + 1) * 2 - 1;
+                p.bright = noise(3*i + 2);
+                p.delay = 116 + 96 * Math.abs(u) + 60 * p.bright;
+            });
 
-            // Cache a single, soft light source for the moving highlights.
-            const glow = document.createElement('canvas');
-            glow.width = glow.height = 64;
-            const bulb = glow.getContext('2d');
-            if (!bulb) return;
-            const halo = bulb.createRadialGradient(32, 32, 0, 32, 32, 32);
-            halo.addColorStop(0, '#fff');
-            halo.addColorStop(.32, 'rgba(240,247,255,.42)');
-            halo.addColorStop(1, 'rgba(240,247,255,0)');
-            bulb.fillStyle = halo;
-            bulb.fillRect(0, 0, 64, 64);
-
-            // The ribbons and the particles share the same moving wave until release.
-            function wave(ms, alpha) {
-                const t = ms * .0032;
-                const rise = .09 + .91 * ease(0, 370, ms);
+            // The wave and particles share the same path and the heading's blue/violet ink.
+            const ink = ctx.createLinearGradient(w / 2 - span, 0, w / 2 + span, h);
+            ink.addColorStop(0, '#0066cc');
+            ink.addColorStop(1, '#7055c4');
+            ctx.strokeStyle = ctx.fillStyle = ink;
+            const grain = Math.max(1, size * .025);
+            function wave(ms, strength) {
+                const phase = ms * .0044;
+                const rise = .58 + .42 * ease(0, 185, ms);
                 for (const c of columns) {
-                    const u = c.u;
-                    const v = Math.sin(u * 8 - t) + .43 * Math.sin(u * 15 + t * .6);
-                    c.y = mid + h * rise * .10 * c.fade * v;
-                    c.amplitude = h * rise * (.035 + c.fade * (.135 + .082 * Math.cos(u * 12 + t)));
-                    const extent = c.amplitude * (.25 + c.seed);
-                    ctx.globalAlpha = alpha * c.fade * (.07 + .27 * c.seed);
-                    ctx.fillRect(c.x, c.y - extent, .8, 2 * extent);
-                    ctx.globalAlpha = alpha * c.fade * .032;
-                    ctx.fillRect(c.x - pitch / 2, c.y - extent, pitch, 2 * extent);
-                    if (c.seed > .74) {
-                        ctx.globalAlpha = alpha * c.fade * .22;
-                        const r = h * .095;
-                        ctx.drawImage(glow, c.x - r, c.y - r, 2 * r, 2 * r);
-                    }
+                    const v = Math.sin(c.u * 8 - phase) + .34 * Math.sin(c.u * 15 + phase * .55);
+                    c.y = mid + h * rise * .113 * c.fade * v;
+                    c.amplitude = h * rise * (.025 + c.fade * (.155 + .048 * Math.cos(11 * c.u + phase)));
+                    const extent = c.amplitude * (.32 + c.seed * .84);
+                    ctx.globalAlpha = strength * c.fade * (.09 + .28 * c.seed);
+                    ctx.fillRect(c.x, c.y - extent, .9, 2 * extent);
                 }
-                for (let k = -5; k <= 5; k++) {
+                for (let k = -1; k <= 1; k++) {
                     ctx.beginPath();
                     for (const c of columns) {
-                        const y = c.y + k * h * rise * .009 * c.fade * Math.sin(7 * c.u + t);
+                        const y = c.y + k * h * .043 * c.fade * Math.sin(7 * c.u + phase);
                         ctx.lineTo(c.x, y);
                     }
-                    ctx.globalAlpha = alpha * (k === 0 ? .93 : .21);
-                    ctx.lineWidth = k === 0 ? 1.25 : .72;
+                    ctx.globalAlpha = strength * (k ? .22 : .83);
+                    ctx.lineWidth = k ? .8 : 1.45;
                     ctx.stroke();
                 }
             }
-            const light = ctx.createLinearGradient(w / 2 - span, 0, w / 2 + span, 0);
-            light.addColorStop(0, 'rgba(255,255,255,0)');
-            light.addColorStop(.29, '#fff');
-            light.addColorStop(.71, '#fff');
-            light.addColorStop(1, 'rgba(255,255,255,0)');
-            ctx.strokeStyle = light;
-            ctx.fillStyle = '#fff';
-            const grain = Math.max(1, size * .022);
             function paint(ms) {
                 ctx.clearRect(0, 0, w, h);
-                const energy = (.56 + .44 * ease(0, 300, ms)) * (1 - ease(480, 1120, ms));
+                const energy = (.72 + .28 * ease(0, 140, ms)) * (1 - ease(195, 560, ms));
                 if (energy > 0) wave(ms, energy);
-                const intensity = (.17 + .83 * ease(0, 300, ms)) * (1 - ease(1190, 1460, ms));
-                if (intensity > 0) {
-                    for (const p of dots) {
-                        const c = p.column;
-                        const lock = ease(p.delay, p.delay + 675, ms);
-                        const loose = 1 - lock;
-                        const drift = .22 * Math.sin(ms * .005 + p.bright * 22);
-                        const x = c.x * loose + p.x * lock;
-                        const y = (c.y + c.amplitude * (p.offset + drift)) * loose + p.y * lock;
-                        const length = grain + loose * (1 + p.bright * p.bright * h * .043);
-                        if (p.bright > .925 && loose > .1) {
-                            ctx.globalAlpha = intensity * loose * .23;
-                            ctx.drawImage(glow, x - 4 * grain, y - length, 8 * grain, 2 * length);
-                        }
-                        ctx.globalAlpha = intensity * (p.bright * .58 + .39 * lock) * (1 - loose * (1 - c.fade) * .76);
-                        ctx.fillRect(x - grain / 2, y - length / 2, grain, length);
-                    }
+                const intensity = 1 - ease(655, 940, ms);
+                for (const p of dots) {
+                    const c = p.column;
+                    const lock = ease(p.delay, p.delay + 490, ms);
+                    const loose = 1 - lock;
+                    const x = p.x + (c.x - p.x) * loose;
+                    const y = p.y + (c.y + c.amplitude * p.offset - p.y) * loose;
+                    const length = grain + loose * (.6 + p.bright * p.bright * h * .033);
+                    ctx.globalAlpha = intensity * (.10 + .25 * p.bright + .60 * lock) *
+                        (1 - loose * (1 - c.fade) * .85);
+                    ctx.fillRect(x - grain / 2, y - length / 2, grain, length);
                 }
-                // Sweep the field and the white ink together through the same horizontal point.
-                if (ms > 0 && ms <= 1140) return;
-                const edge = (ease(1460, 2010, ms) - .5) * bounds.width * 1.3;
-                hero.style.setProperty('--hvm-sweep', edge.toFixed(2) + 'px');
-                hero.style.setProperty('--hvm-type', ease(1140, 1430, ms).toFixed(3));
-                hero.style.setProperty('--hvm-copy', ease(1810, 2060, ms).toFixed(3));
+
+                // Hand off to the real heading in place, with no background change or wipe.
+                name.style.setProperty('--hvm-type', ease(560, 895, ms).toFixed(3));
             }
 
             // Start only after a successful draw. The page never waits for a load event.
@@ -2419,13 +2379,13 @@
             function tick(now) {
                 if (stopped) return;
                 const ms = Math.max(0, now - startTime);
-                if (ms >= 2060 || quiet.matches || document.hidden) return finish();
+                if (ms >= 940 || quiet.matches || document.hidden) return finish();
                 try {
                     paint(ms);
                     raf = requestAnimationFrame(tick);
                 } catch { finish(); }
             }
-            timeout = setTimeout(finish, 2350);
+            timeout = setTimeout(finish, 1150);
             for (const type of events) window.addEventListener(type, finish, { capture: true, passive: true });
             document.addEventListener('visibilitychange', finish);
             quiet.addEventListener?.('change', finish);
@@ -3091,7 +3051,7 @@
         let ringX = 0, ringY = 0;
         const isTouch = matchMedia('(pointer: coarse)').matches;
 
-        if (!isTouch) {
+        if (!isTouch && getComputedStyle(ring).display !== 'none') {
             document.addEventListener('mousemove', e => {
                 mouseX = e.clientX;
                 mouseY = e.clientY;
@@ -3135,35 +3095,81 @@
             "Obsessed with impact at scale."
         ];
 
-        let phraseIndex = 0, charIndex = 0, isDeleting = false;
-        const typedText = document.getElementById('typed-text');
+        // Stop optional motion when it cannot be seen or the preference changes.
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active), print');
+        const canObserve = typeof IntersectionObserver === 'function';
 
-        function type() {
-            const current = phrases[phraseIndex];
-            if (isDeleting) {
-                typedText.textContent = current.substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                typedText.textContent = current.substring(0, charIndex + 1);
-                charIndex++;
+        function whileVisible(element, update, threshold = 0) {
+            if (!element || !canObserve) return;
+            let visible = false;
+            const sync = () => update(visible && !reduced.matches && !document.hidden);
+            const observer = new IntersectionObserver(entries => {
+                const entry = entries[entries.length - 1];
+                visible = entry.isIntersecting && entry.intersectionRatio >= threshold;
+                sync();
+            }, { threshold });
+            observer.observe(element);
+            document.addEventListener('visibilitychange', sync);
+            reduced.addEventListener?.('change', sync);
+        }
+
+        // Hold the full first phrase through the entrance. Reserve each next phrase's
+        // natural width in one edit so the line doesn't re-center with every letter.
+        const typedText = document.getElementById('typed-text');
+        const caret = document.querySelector('.hero-typing .cursor');
+        let phraseIndex = 0, typeTimer, outgoing, incoming, pen;
+
+        function typeNext() {
+            function write() {
+                // Release the outgoing fill in the same frame that installs the new ink.
+                outgoing?.cancel();
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                typedText.textContent = phrases[phraseIndex];
+                if (typedText.animate) {
+                    const duration = 190 + 14 * phrases[phraseIndex].length;
+                    const timing = { duration, easing: 'cubic-bezier(.24,.12,.26,1)' };
+                    const width = typedText.getBoundingClientRect().width;
+                    if (typedText.getClientRects().length === 1) {
+                        incoming = typedText.animate([
+                            { clipPath: 'inset(-4px 100% -4px -3px)' },
+                            { clipPath: 'inset(-4px -1px -4px -3px)' }
+                        ], timing);
+                        pen = caret.animate([
+                            { transform: 'translateX(-' + width + 'px)', opacity: 1 },
+                            { transform: 'translateX(0)', opacity: 1 }
+                        ], timing);
+                    } else {
+                        incoming = typedText.animate([{ opacity: .55 }, { opacity: 1 }], 150);
+                    }
+                }
+                typeTimer = setTimeout(typeNext, 5000);
             }
-            let delay = isDeleting ? 30 : 60;
-            if (!isDeleting && charIndex === current.length) { delay = 2000; isDeleting = true; }
-            else if (isDeleting && charIndex === 0) { isDeleting = false; phraseIndex = (phraseIndex + 1) % phrases.length; delay = 400; }
-            typeTimer = setTimeout(type, delay);
+            if (!typedText.animate) return write();
+            outgoing = typedText.parentElement.animate([{ opacity: 1 }, { opacity: 0 }],
+                { duration: 115, fill: 'forwards' });
+            outgoing.onfinish = write;
         }
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-        let typeTimer;
-        function resetTyping() {
+
+        function pauseTyping() {
             clearTimeout(typeTimer);
-            typedText.textContent = phrases[0];
-            phraseIndex = 0;
-            charIndex = phrases[0].length;
-            isDeleting = true;
-            if (!reduced.matches) typeTimer = setTimeout(type, 4000);
+            if (outgoing) outgoing.onfinish = null;
+            outgoing?.cancel();
+            incoming?.cancel();
+            pen?.cancel();
         }
-        resetTyping();
-        reduced.addEventListener?.('change', resetTyping);
+        function settleTyping() {
+            if (![outgoing, incoming, pen].some(a => a?.playState === 'running')) return;
+            pauseTyping();
+            if (!reduced.matches && !document.hidden) typeTimer = setTimeout(typeNext, 4600);
+        }
+        whileVisible(typedText.parentElement, play => {
+            pauseTyping();
+            if (play) typeTimer = setTimeout(typeNext, 4600);
+            else if (reduced.matches) {
+                phraseIndex = 0;
+                typedText.textContent = phrases[0];
+            }
+        });
 
         // ========================================
         // 6. NAV SCROLL
@@ -3176,11 +3182,35 @@
         // ========================================
         // 7. MOBILE MENU
         // ========================================
-        window.toggleMenu = function() {
-            document.getElementById('navLinks').classList.toggle('active');
-        };
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.tabIndex = 0;
+        hamburger.setAttribute('role', 'button');
+        hamburger.setAttribute('aria-label', 'Menu');
+        hamburger.setAttribute('aria-controls', 'navLinks');
+        hamburger.setAttribute('aria-expanded', 'false');
+        function menu(open) {
+            navLinks.classList.toggle('active', open);
+            hamburger.setAttribute('aria-expanded', String(open));
+        }
+        window.toggleMenu = () => menu(!navLinks.classList.contains('active'));
+        hamburger.addEventListener('keydown', e => {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            e.preventDefault();
+            window.toggleMenu();
+            if (navLinks.classList.contains('active')) navLinks.querySelector('a').focus();
+        });
+        navbar.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+                menu(false);
+                hamburger.focus();
+            }
+        });
         document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => document.getElementById('navLinks').classList.remove('active'));
+            link.addEventListener('click', () => menu(false));
+        });
+        navbar.addEventListener('focusout', e => {
+            if (e.relatedTarget && !navbar.contains(e.relatedTarget)) menu(false);
         });
 
         // ========================================
@@ -3196,18 +3226,25 @@
         // ========================================
         // 9. SCROLL REVEAL
         // ========================================
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    revealObserver.unobserve(entry.target);
+        // Content is complete by default. Add one small entrance just before it scrolls
+        // into view. A jump or a large scroll that already landed on the content wins.
+        function onApproach(selector, enter) {
+            if (!canObserve || reduced.matches) return;
+            const observer = new IntersectionObserver(entries => {
+                for (const entry of entries) {
+                    if (!entry.isIntersecting) continue;
+                    const el = entry.target;
+                    observer.unobserve(el);
+                    if (reduced.matches || document.hidden || el.matches(':focus-within') ||
+                        el.closest('section:target') || entry.boundingClientRect.top < innerHeight * .65) continue;
+                    enter(el);
                 }
-            });
-        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+            }, { rootMargin: '0px 0px 24px 0px' });
+            document.querySelectorAll(selector).forEach(el => observer.observe(el));
+        }
+        onApproach('.reveal', el => el.classList.add('visible'));
 
-        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-        // Section title word-by-word reveal
+        // Keep the original inline word boxes and spacing. The parent moves as one.
         document.querySelectorAll('.section-title').forEach(title => {
             // Skip titles that contain HTML elements (like <span class="text-gradient">)
             if (title.querySelector('*')) {
@@ -3239,61 +3276,49 @@
             }
         });
 
-        const wordObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const words = entry.target.querySelectorAll('.word');
-                    words.forEach((word, i) => {
-                        setTimeout(() => word.classList.add('visible'), i * 35);
-                    });
-                    wordObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.3 });
-
-        document.querySelectorAll('.section-title').forEach(el => wordObserver.observe(el));
-
         // ========================================
         // 10. ANIMATED COUNTERS
         // ========================================
-        const counterObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const target = parseInt(entry.target.getAttribute('data-target'));
-                    animateCounter(entry.target, target);
-                    counterObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.5 });
-
-        document.querySelectorAll('.stat-number').forEach(el => counterObserver.observe(el));
-
-        function animateCounter(element, target) {
-            let current = 0;
-            const increment = target / 60;
-            const prefix = element.getAttribute('data-prefix') || '';
-            const suffix = element.getAttribute('data-suffix') !== null ? element.getAttribute('data-suffix') : (target >= 1000 ? '+' : '+');
-
-            const timer = setInterval(() => {
-                current += increment;
-                if (current >= target) {
-                    let display;
-                    if (target >= 1000) {
-                        display = prefix + (target / 1000).toFixed(0) + 'K' + suffix;
-                    } else {
-                        display = prefix + target + suffix;
-                    }
-                    element.textContent = display;
-                    clearInterval(timer);
-                } else {
-                    if (target >= 1000) {
-                        element.textContent = prefix + (current / 1000).toFixed(1) + 'K';
-                    } else {
-                        element.textContent = prefix + Math.floor(current);
-                    }
-                }
-            }, 25);
+        // The authored value is the source of truth, including compact units and signs.
+        const counters = new Map();
+        function finishCounters() {
+            for (const [element, state] of counters) {
+                cancelAnimationFrame(state.frame);
+                element.textContent = state.final;
+            }
+            counters.clear();
         }
+        function animateCounter(element) {
+            if (!window.requestAnimationFrame) return;
+            const target = Number(element.dataset.target);
+            const prefix = element.dataset.prefix || '';
+            const suffix = element.dataset.suffix || '';
+            const units = target >= 1000 ? target / 1000 : target;
+            const state = { final: element.textContent, start: performance.now() };
+            counters.set(element, state);
+            function tick(now) {
+                const t = Math.max(0, (now - state.start) / 430);
+                if (t >= 1 || document.hidden || reduced.matches) {
+                    element.textContent = state.final;
+                    counters.delete(element);
+                    return;
+                }
+                const value = Math.max(1, Math.round(units * (1 - (1 - t) ** 2)));
+                const label = prefix + value + (target >= 1000 ? 'K' : '') + suffix;
+                if (element.textContent !== label) element.textContent = label;
+                state.frame = requestAnimationFrame(tick);
+            }
+            tick(state.start);
+        }
+        onApproach('.stat-number', animateCounter);
+        for (const event of ['keydown', 'pointerdown', 'touchstart', 'wheel']) {
+            window.addEventListener(event, settleTyping, { capture: true, passive: true });
+        }
+        for (const event of ['keydown', 'pointerdown', 'hashchange', 'pagehide']) {
+            window.addEventListener(event, finishCounters, { capture: true, passive: true });
+        }
+        document.addEventListener('visibilitychange', finishCounters);
+        reduced.addEventListener?.('change', finishCounters);
 
         // ========================================
         // 12. MAGNETIC BUTTONS
@@ -3301,6 +3326,7 @@
         if (!isTouch) {
             document.querySelectorAll('.magnetic').forEach(btn => {
                 btn.addEventListener('mousemove', e => {
+                    if (reduced.matches) return;
                     const rect = btn.getBoundingClientRect();
                     const x = e.clientX - rect.left - rect.width / 2;
                     const y = e.clientY - rect.top - rect.height / 2;
@@ -3318,6 +3344,7 @@
         if (!isTouch) {
             document.querySelectorAll('.tilt-card').forEach(card => {
                 card.addEventListener('mousemove', e => {
+                    if (reduced.matches) return;
                     const rect = card.getBoundingClientRect();
                     const x = e.clientX - rect.left;
                     const y = e.clientY - rect.top;
@@ -3341,6 +3368,12 @@
             });
         }
 
+        reduced.addEventListener?.('change', () => {
+            if (reduced.matches) {
+                document.querySelectorAll('.magnetic, .tilt-card').forEach(el => el.style.removeProperty('transform'));
+            }
+        });
+
         // ========================================
         // 14. INTERACTIVE CHRONOLOGY
         // ========================================
@@ -3350,57 +3383,80 @@
 
         const eraPositions = { nit: 0, hustle: 20, b2b: 40, uc: 55, zomato: 80, now: 100 };
 
-        function setActiveEra(era) {
-            chronoNodes.forEach(n => n.classList.toggle('active', n.dataset.era === era));
-            chronoCards.forEach(c => c.classList.toggle('active', c.dataset.era === era));
-            if (chronoFill) chronoFill.style.width = (eraPositions[era] || 100) + '%';
-        }
+        let chronoCycleTimer;
+        let currentEraIdx = 0;
+        let chosen = false;
+        const chronoGraph = document.getElementById('chronoGraph');
+        const eras = Array.from(chronoNodes, node => node.dataset.era);
 
-        chronoNodes.forEach(node => {
-            node.addEventListener('click', () => setActiveEra(node.dataset.era));
-            node.addEventListener('mouseenter', () => setActiveEra(node.dataset.era));
+        function stopCycle() {
+            clearInterval(chronoCycleTimer);
+            chronoCycleTimer = null;
+        }
+        function setActiveEra(era) {
+            // One synchronous change. Inactive cards still size the grid but cannot paint.
+            chronoNodes.forEach(n => {
+                const active = n.dataset.era === era;
+                n.classList.toggle('active', active);
+                n.setAttribute('aria-pressed', String(active));
+            });
+            chronoCards.forEach(c => {
+                const active = c.dataset.era === era;
+                c.classList.toggle('active', active);
+                c.setAttribute('aria-hidden', String(!active));
+            });
+            if (chronoFill) chronoFill.style.width = (eraPositions[era] ?? 100) + '%';
+        }
+        function choose(index) {
+            stopCycle();
+            chosen = true;
+            currentEraIdx = index;
+            setActiveEra(eras[index]);
+        }
+        chronoNodes.forEach((node, i) => {
+            node.addEventListener('click', () => choose(i));
+            node.addEventListener('mouseenter', () => choose(i));
             node.tabIndex = 0;
             node.setAttribute('role', 'button');
-            node.setAttribute('aria-label', 'Show ' + node.dataset.year + ' journey');
-            node.addEventListener('focus', () => { if (chronoCycleTimer) clearInterval(chronoCycleTimer); });
-            node.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); node.click(); } });
+            node.setAttribute('aria-label', 'Show ' + node.querySelector('.chrono-year').textContent + ' journey');
+            node.setAttribute('aria-controls', 'chronoDetail');
+            node.setAttribute('aria-pressed', String(node.classList.contains('active')));
+            node.addEventListener('focus', stopCycle);
+            node.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    choose(i);
+                    return;
+                }
+                const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: eras.length - 1 }[e.key];
+                if (typeof next !== 'number') return;
+                e.preventDefault();
+                const index = (next + eras.length) % eras.length;
+                choose(index);
+                chronoNodes[index].focus();
+            });
         });
 
-        // Auto-cycle when section is in view
-        let chronoCycleTimer = null;
-        const eras = ['nit', 'hustle', 'b2b', 'uc', 'zomato', 'now'];
-        let currentEraIdx = 0;
-
-        const chronoObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    // Start auto-cycle
-                    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-                    currentEraIdx = 0;
-                    setActiveEra(eras[0]);
-                    chronoCycleTimer = setInterval(() => {
-                        currentEraIdx = (currentEraIdx + 1) % eras.length;
-                        setActiveEra(eras[currentEraIdx]);
-                    }, 2500);
-                } else {
-                    if (chronoCycleTimer) clearInterval(chronoCycleTimer);
-                }
-            });
-        }, { threshold: 0.3 });
-
-        const chronoGraph = document.getElementById('chronoGraph');
         if (chronoGraph) {
-            chronoObserver.observe(chronoGraph);
-            // Stop cycling on user interaction
-            chronoGraph.addEventListener('click', () => { if (chronoCycleTimer) clearInterval(chronoCycleTimer); });
-            chronoGraph.addEventListener('mouseenter', () => { if (chronoCycleTimer) clearInterval(chronoCycleTimer); });
+            // Do not let a delayed observer or a return to the section undo a selection.
+            chronoGraph.addEventListener('click', stopCycle);
+            chronoGraph.addEventListener('mouseenter', stopCycle);
+            whileVisible(chronoGraph, play => {
+                stopCycle();
+                if (!play || chosen || chronoGraph.matches(':focus-within, :hover')) return;
+                setActiveEra(eras[currentEraIdx]);
+                chronoCycleTimer = setInterval(() => {
+                    currentEraIdx = (currentEraIdx + 1) % eras.length;
+                    setActiveEra(eras[currentEraIdx]);
+                }, 5600);
+            }, .3);
         }
 
         // ========================================
         // 15. GROWTH GRAPH ANIMATION
         // ========================================
         const growthGraph = document.getElementById('growthGraph');
-        if (growthGraph) {
+        if (growthGraph && canObserve && !reduced.matches) {
             const graphObserver = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
@@ -3425,6 +3481,7 @@
             const slidesPerView = () => isMobileView() ? 1 : 2;
             let currentSlide = 0;
             let carouselTimer = null;
+            let carouselVisible = false;
 
             function getTotalPages() {
                 return Math.ceil(slides.length / slidesPerView());
@@ -3459,12 +3516,15 @@
             }
 
             function startAutoplay() {
-                if (carouselTimer) clearInterval(carouselTimer);
-                carouselTimer = setInterval(nextSlide, 4000);
+                stopAutoplay();
+                if (!carouselVisible || reduced.matches || document.hidden ||
+                    testimonialCarousel.matches(':hover, :focus-within')) return;
+                carouselTimer = setInterval(nextSlide, 5600);
             }
 
             function stopAutoplay() {
-                if (carouselTimer) clearInterval(carouselTimer);
+                clearInterval(carouselTimer);
+                carouselTimer = null;
             }
 
             function updateSlideWidths() {
@@ -3476,22 +3536,21 @@
             }
 
             updateSlideWidths();
-            window.addEventListener('resize', updateSlideWidths);
-
-            const carouselObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        startAutoplay();
-                    } else {
-                        stopAutoplay();
-                    }
-                });
-            }, { threshold: 0.3 });
-
+            let pageSize = slidesPerView();
+            window.addEventListener('resize', () => {
+                if (pageSize === slidesPerView()) return;
+                pageSize = slidesPerView();
+                updateSlideWidths();
+            });
             if (testimonialCarousel) {
-                carouselObserver.observe(testimonialCarousel);
+                whileVisible(testimonialCarousel, play => {
+                    carouselVisible = play;
+                    startAutoplay();
+                }, .3);
                 testimonialCarousel.addEventListener('mouseenter', stopAutoplay);
                 testimonialCarousel.addEventListener('mouseleave', startAutoplay);
+                testimonialCarousel.addEventListener('focusin', stopAutoplay);
+                testimonialCarousel.addEventListener('focusout', () => requestAnimationFrame(startAutoplay));
             }
 
             // Arrow navigation
@@ -3501,18 +3560,8 @@
             if (nextBtn) nextBtn.addEventListener('click', () => { stopAutoplay(); goToSlide(currentSlide + 1); startAutoplay(); });
         }
 
-        // ========================================
-        // 17. SMOOTH SCROLL
-        // ========================================
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
+        // Native fragment navigation preserves direct links, Back and keyboard navigation.
+        // The existing section scroll margin accounts for the fixed navigation bar.
 
         // ========================================
         // 18. GA4 EVENT TRACKING
