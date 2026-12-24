@@ -2159,6 +2159,143 @@
         @media (max-width: 768px) { .nav-links.active { background: rgba(247, 249, 252, 0.98); box-shadow: 0 12px 24px rgba(29, 41, 57, 0.12); } }
         @media (max-width: 600px) { .hero h1 { font-size: clamp(2rem, 10vw, 2.625rem); } }
         
+
+        /* Skill trajectory, local to Journey. Its absolute cards need room for the tallest era. */
+        #experience #chronoGraph > #chronoDetail {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+        }
+        #experience #chronoGraph > #chronoDetail > .chrono-card {
+            position: relative;
+            grid-area: 1 / 1;
+            min-width: 0;
+            /* Keep every era in the grid for sizing, but paint only the selected card. */
+            visibility: hidden;
+            transform: none;
+            transition: none;
+        }
+        #experience #chronoGraph > #chronoDetail > .chrono-card.active {
+            visibility: visible;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            /* Losing .active cancels the entrance immediately, even during rapid changes. */
+            #experience #chronoGraph > #chronoDetail > .chrono-card.active > * {
+                animation: hvm-journey-enter 180ms ease-out;
+            }
+            @keyframes hvm-journey-enter {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+        }
+        #experience .hvm-trajectory {
+            --hvm-violet: #6248b1;
+            margin: clamp(3rem, 5vw, 4rem) 0 0;
+            padding-top: clamp(2rem, 4vw, 3rem);
+            border-top: 1px solid var(--border-subtle);
+            font-family: var(--font-body);
+            color: var(--text-primary);
+        }
+        #experience .hvm-trajectory figcaption > p {
+            font: 600 .85rem/1.6 var(--font-heading);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            margin-bottom: .75rem;
+        }
+        #experience .hvm-trajectory h3 {
+            font: 700 clamp(1.65rem, 3.2vw, 2.625rem)/1.1 var(--font-heading);
+            letter-spacing: -.035em;
+            text-wrap: balance;
+        }
+        #experience .hvm-trajectory h3 span { color: var(--accent); }
+        #experience .hvm-trajectory .hvm-wide {
+            display: block;
+            width: 100%;
+            height: auto;
+            font-family: var(--font-body);
+            margin: 1.25rem 0 2rem;
+        }
+        #experience .hvm-trajectory .hvm-interest {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            line-height: 1.5;
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+        }
+        #experience .hvm-trajectory .hvm-interest svg { flex: none; width: 2.25rem; height: 2.25rem; }
+        #experience .hvm-trajectory .hvm-interest strong { color: var(--accent); font-weight: 600; }
+        #experience .hvm-trajectory .hvm-rail { display: none; }
+        #experience .hvm-trajectory ol { list-style: none; }
+        #experience .hvm-trajectory li { overflow-wrap: anywhere; }
+        #experience .hvm-trajectory li b { display: block; font-weight: 650; line-height: 1.25; }
+        #experience .hvm-trajectory li span {
+            display: block;
+            font-size: .875rem;
+            color: var(--accent);
+            font-weight: 550;
+            margin-bottom: .2rem;
+        }
+        #experience .hvm-trajectory li small {
+            display: block;
+            color: var(--text-secondary);
+            font-size: .9375rem;
+            margin-top: .25rem;
+        }
+        #experience .hvm-trajectory li.hvm-bridge,
+        #experience .hvm-trajectory li.hvm-parallel span { color: var(--hvm-violet); }
+        #experience .hvm-trajectory li.hvm-bridge { font-weight: 550; font-style: italic; }
+        #experience .hvm-trajectory li:last-child b { color: var(--accent); font-size: 1.4rem; }
+        /* One ordered transcript serves screen readers on desktop and becomes the small-screen layout. */
+        @media (min-width: 60em) {
+            #experience .hvm-trajectory .hvm-sequence {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+            }
+        }
+        @media not all and (min-width: 60em) {
+            #experience .hvm-trajectory .hvm-wide { display: none; }
+            #experience .hvm-trajectory .hvm-sequence {
+                position: relative;
+                max-width: 30rem;
+                margin: .75rem auto;
+                line-height: 1.35;
+            }
+            #experience .hvm-trajectory .hvm-rail {
+                display: block;
+                position: absolute;
+                inset: 0 auto auto 0;
+                width: 5.625rem;
+                height: 80rem;
+            }
+            #experience .hvm-trajectory ol {
+                display: grid;
+                grid-template-rows: repeat(16, 5rem);
+                padding-left: 6rem;
+                align-items: center;
+            }
+            #experience .hvm-trajectory li { grid-column: 1; grid-row: var(--hvm-row); position: relative; top: var(--hvm-offset, 0); }
+            #experience .hvm-trajectory .hvm-interest { gap: .75rem; padding-top: 1.25rem; }
+        }
+        /* A flowing, text-only fallback for high contrast, very narrow screens and text zoom. */
+        @media (max-width: 19.999em), (forced-colors: active) {
+            #experience .hvm-trajectory .hvm-wide, #experience .hvm-trajectory .hvm-rail { display: none; }
+            #experience .hvm-trajectory .hvm-sequence {
+                position: static;
+                width: auto;
+                height: auto;
+                clip-path: none;
+                overflow: visible;
+                margin: 1.75rem 0;
+            }
+            #experience .hvm-trajectory ol { display: block; padding-left: 0; }
+            #experience .hvm-trajectory li { margin: 0 0 1.25rem; }
+        }
     </style>
 </head>
 <body>
@@ -2459,6 +2596,158 @@
                     </div>
                 </div>
             </div>
+
+            <figure class="hvm-trajectory" aria-labelledby="hvm-path-title">
+                <figcaption>
+                    <p>Skill trajectory</p>
+                    <h3 id="hvm-path-title">How I became a <span>generalist.</span></h3>
+                </figcaption>
+                <!-- Year positions are linear. The vertical bend carries no score. -->
+                <svg class="hvm-wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 536" aria-hidden="true" focusable="false" fill="none">
+                    <defs>
+                        <linearGradient id="hvm-ink" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop stop-color="#0066cc"/><stop offset=".6" stop-color="#3364c8"/><stop offset="1" stop-color="#7055c4"/>
+                        </linearGradient>
+                        <circle id="hvm-dot" r="7" fill="#fff" stroke="#1666bd" stroke-width="3"/>
+                        <path id="hvm-silk-a" d="M40 336 C196 277 225 178 378 260 S570 206 684 179 S814 274 914 180 S1049 185 1160 99"/>
+                        <path id="hvm-silk-b" d="M40 336 C206 283 247 270 386 282 S548 223 660 228 S773 117 921 165 C1010 188 1095 127 1160 99"/>
+                    </defs>
+                    <g stroke="#b7c8dd" stroke-width="1.15" stroke-dasharray="2 5" stroke-linecap="round">
+                        <path d="M200 296V480 M360 310V331 M360 417V480 M520 285V480 M680 268V480 M840 340V480 M1000 353V480 M1160 133V480"/>
+                    </g>
+                    <g stroke-linecap="round" stroke-linejoin="round">
+                        <g stroke="#3588df" opacity=".45" stroke-width="1.2">
+                            <use href="#hvm-silk-a"/>
+                            <use href="#hvm-silk-a" transform="translate(40 336) skewY(-.45) scale(1 .963) translate(-40 -336)"/>
+                            <use href="#hvm-silk-a" transform="translate(40 336) skewY(-.91) scale(1 .925) translate(-40 -336)"/>
+                            <use href="#hvm-silk-a" transform="translate(40 336) skewY(-1.36) scale(1 .888) translate(-40 -336)"/>
+                            <use href="#hvm-silk-a" transform="translate(40 336) skewY(-1.82) scale(1 .85) translate(-40 -336)"/>
+                        </g>
+                        <g stroke="#8069ce" opacity=".48" stroke-width="1.15">
+                            <use href="#hvm-silk-b"/>
+                            <use href="#hvm-silk-b" transform="translate(40 336) skewY(.65) scale(1 1.054) translate(-40 -336)"/>
+                            <use href="#hvm-silk-b" transform="translate(40 336) skewY(1.3) scale(1 1.107) translate(-40 -336)"/>
+                            <use href="#hvm-silk-b" transform="translate(40 336) skewY(1.95) scale(1 1.161) translate(-40 -336)"/>
+                            <use href="#hvm-silk-b" transform="translate(40 336) skewY(2.6) scale(1 1.215) translate(-40 -336)"/>
+                        </g>
+                        <path stroke="url(#hvm-ink)" stroke-width="4" d="M40 336 C94 322 146 294 200 278 S301 255 360 269 S468 286 520 262 Q560 249 600 229 C660 199 686 184 760 191 C793 194 815 199 840 194 C905 181 922 148 1000 140 S1088 149 1160 99"/>
+                        <g stroke="#8ca4c2" stroke-width="1.5">
+                            <path d="M40 350V379 M200 266V205 M520 249C520 205 466 217 466 172 M600 216V142 M600 242V318 M760 178C760 141 735 141 735 107 M840 181C840 137 888 145 888 104 M1000 154C1000 201 1036 188 1036 233 M1160 70V56"/>
+                        </g>
+                        <g stroke="#7055c4" stroke-width="1.6">
+                            <path d="M360 340V349H440V340"/>
+                            <path d="M760 250C767 272 832 272 840 250 M830 254L840 250L843 260"/>
+                        </g>
+                        <use href="#hvm-dot" x="40" y="336"/><circle cx="40" cy="336" r="2.8" fill="#1666bd"/>
+                        <use href="#hvm-dot" x="200" y="278"/><use href="#hvm-dot" x="520" y="262"/>
+                        <use href="#hvm-dot" x="600" y="229"/><use href="#hvm-dot" x="760" y="191"/>
+                        <use href="#hvm-dot" x="840" y="194"/><use href="#hvm-dot" x="1000" y="140"/>
+                        <g transform="translate(1160 99)">
+                            <circle r="24" stroke="#c6bde9" fill="#7055c4" fill-opacity=".06"/>
+                            <circle r="16" stroke="#ac9fdf" fill="#7055c4" fill-opacity=".12"/>
+                            <circle r="9" fill="#7055c4" stroke="#fff" stroke-width="3"/>
+                        </g>
+                    </g>
+                    <g text-anchor="middle" font-size="16" font-weight="500" fill="#0066cc">
+                        <text x="17" y="406" text-anchor="start">Approx. 2012–14</text>
+                        <text x="200" y="138">2014–18</text>
+                        <text x="400" y="377" fill="#6248b1">2016–17</text>
+                        <text x="466" y="132">2018</text><text x="600" y="99">2019</text>
+                        <text x="600" y="350">2019–21</text><text x="735" y="62">2021–22</text>
+                        <text x="888" y="59">2022–24</text><text x="1036" y="260">2024–26</text>
+                        <text x="1182" y="16" text-anchor="end" fill="#6248b1">From 2026</text>
+                    </g>
+                    <g text-anchor="middle" fill="#1d2939" font-size="19" font-weight="650" letter-spacing="-.42">
+                        <text x="17" y="434" text-anchor="start">Classes 10–12</text>
+                        <text x="200" y="165">Mechanical Engineering</text>
+                        <text x="400" y="403">Startup work</text>
+                        <text x="466" y="156">B2B sales</text><text x="600" y="124">Internship</text>
+                        <text x="600" y="376">Operations<tspan x="600" dy="23">management</tspan></text>
+                        <text x="735" y="88">Strategy roles</text><text x="888" y="85">Data analyst</text>
+                        <text x="1036" y="286">Storytelling ×<tspan x="1036" dy="24">Senior Program Manager</tspan></text>
+                        <text x="1182" y="44" text-anchor="end" fill="#6248b1" font-size="26" letter-spacing="-.8">Generalist</text>
+                    </g>
+                    <g fill="#46566b" font-size="17" text-anchor="middle">
+                        <text x="17" y="459" text-anchor="start">PCM + Economics</text>
+                        <text x="200" y="190">I also worked on social events.</text>
+                        <text x="800" y="300" fill="#6248b1" font-style="italic" font-weight="500" font-size="19">Strategy × data</text>
+                        <text x="1036" y="337">at a $1B scale</text>
+                    </g>
+                    <path d="M40 491H1160 M120 485V491 M280 485V491 M440 485V491 M600 485V491 M760 485V491 M920 485V491 M1080 485V491" stroke="#94a8bf" stroke-width="1.5"/>
+                    <path d="M40 480V493 M200 480V493 M360 480V493 M520 480V493 M680 480V493 M840 480V493 M1000 480V493 M1160 480V493" stroke="#607a99" stroke-width="1.75"/>
+                    <g fill="#46566b" font-size="18" font-weight="550" text-anchor="middle">
+                        <text x="40" y="524">2012</text><text x="200" y="524">2014</text>
+                        <text x="360" y="524">2016</text><text x="520" y="524">2018</text>
+                        <text x="680" y="524">2020</text><text x="840" y="524">2022</text>
+                        <text x="1000" y="524">2024</text><text x="1160" y="524">2026</text>
+                    </g>
+                </svg>
+                <div class="hvm-sequence">
+                    <!-- The mobile rail uses 5rem per year, the same spacing as the list rows. -->
+                    <svg class="hvm-rail" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 1280" fill="none" aria-hidden="true" focusable="false">
+                        <path stroke="#adc0d6" d="M38 80V1200 M38 160h4 M38 320h4 M38 480h4 M38 640h4 M38 800h4 M38 960h4 M38 1120h4"/>
+                        <path stroke="#607a99" stroke-width="1.5" d="M36 80h8 M36 240h8 M36 400h8 M36 560h8 M36 720h8 M36 880h8 M36 1040h8 M36 1200h8"/>
+                        <g fill="#46566b" font-size="13" text-anchor="end" font-weight="550">
+                            <text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="85">2012</text><text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="245">2014</text>
+                            <text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="405">2016</text><text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="565">2018</text>
+                            <text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="725">2020</text><text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="885">2022</text>
+                            <text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="1045">2024</text><text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="1205">2026</text>
+                        </g>
+                        <defs>
+                            <linearGradient id="hvm-rise" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop stop-color="#0066cc"/><stop offset="1" stop-color="#7055c4"/>
+                            </linearGradient>
+                            <path id="hvm-filament" d="M62 80 C89 230 35 320 56 453 S95 651 61 765 S92 1000 64 1200"/>
+                        </defs>
+                        <g stroke="#659dd8" stroke-width=".9" opacity=".6">
+                            <use href="#hvm-filament"/><use href="#hvm-filament" x="2"/><use href="#hvm-filament" x="4"/>
+                        </g>
+                        <g stroke="#9e89df" stroke-width=".9" opacity=".65">
+                            <path d="M62 80C30 208 81 359 73 478S48 612 65 763S39 1073 64 1200"/>
+                            <path d="M62 80C37 208 86 359 75 478S42 612 62 763S47 1073 64 1200"/>
+                            <path d="M62 80C43 208 91 359 77 478S36 612 59 763S55 1073 64 1200"/>
+                        </g>
+                        <path stroke="url(#hvm-rise)" stroke-width="2.9" d="M62 80 Q72 160 67 240 C63 332 50 403 61 480 Q65 520 67 560 T69 640 C68 706 60 740 59 800 Q58 835 61 880 T66 1040 Q68 1130 64 1200"/>
+                        <g stroke="#8ba6c6" stroke-width="1.25">
+                            <path d="M70 80H87 M75 240H87 M75 560H87 M77 640H87 M75 644C82 651 78 710 87 710 M66 797L87 788 M68 883L87 895 M74 1040H87 M83 1200H87"/>
+                        </g>
+                        <path d="M77 400H84V480H77 M76 817C90 826 90 854 76 863 M77 856L76 863L83 864" stroke="#7055c4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <g fill="white" stroke="#1666bd" stroke-width="2.5">
+                            <circle cx="62" cy="80" r="5.2"/><circle cx="67" cy="240" r="5.2"/>
+                            <circle cx="67" cy="560" r="5.2"/><circle cx="69" cy="640" r="5.2"/>
+                            <circle cx="59" cy="800" r="5.2"/><circle cx="61" cy="880" r="5.2"/>
+                            <circle cx="66" cy="1040" r="5.2"/>
+                        </g>
+                        <circle cx="62" cy="80" r="2" fill="#1666bd"/>
+                        <circle cx="64" cy="1200" r="16" stroke="#b9afe5" fill="#7055c4" fill-opacity=".1"/>
+                        <circle cx="64" cy="1200" r="7" fill="#7055c4" stroke="#fff" stroke-width="2.5"/>
+                    </svg>
+                    <ol role="list" aria-label="Skill trajectory from 2012 to 2026">
+                        <li style="--hvm-row:1/3"><span>Approx. 2012–14</span><b>Classes 10–12</b><small>PCM + Economics</small></li>
+                        <li style="--hvm-row:3/5"><span>2014–18</span><b>Mechanical Engineering</b><small>I also worked on social events.</small></li>
+                        <li style="--hvm-row:6/7" class="hvm-parallel"><span>2016–17</span><b>Startup work</b></li>
+                        <li style="--hvm-row:7/9"><span>2018</span><b>B2B sales</b></li>
+                        <li style="--hvm-row:8/10"><span>2019</span><b>Internship</b></li>
+                        <li style="--hvm-row:9/11;--hvm-offset:-.625rem"><span>2019–21</span><b>Operations management</b></li>
+                        <li style="--hvm-row:10/12;--hvm-offset:-.75rem"><span>2021–22</span><b>Strategy roles</b></li>
+                        <li style="--hvm-row:11/12" class="hvm-bridge" aria-label="Strategy × data, a transition into data analysis">Strategy × data</li>
+                        <li style="--hvm-row:11/13;--hvm-offset:.9375rem"><span>2022–24</span><b>Data analyst</b></li>
+                        <li style="--hvm-row:13/15"><span>2024–26</span><b>Storytelling ×<br>Senior Program Manager</b><small>at a $1B scale</small></li>
+                        <li style="--hvm-row:15/17"><span>From 2026</span><b>Generalist</b></li>
+                    </ol>
+                </div>
+                <p class="hvm-interest">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
+                        <g stroke="#7055c4" stroke-width="1.2">
+                            <ellipse id="hvm-petal" cx="18" cy="18" rx="5.8" ry="16.8"/>
+                            <use href="#hvm-petal" transform="rotate(30 18 18)"/><use href="#hvm-petal" transform="rotate(60 18 18)"/>
+                            <use href="#hvm-petal" transform="rotate(90 18 18)"/><use href="#hvm-petal" transform="rotate(120 18 18)"/>
+                            <use href="#hvm-petal" transform="rotate(150 18 18)"/>
+                        </g>
+                    </svg>
+                    <span>I enjoy solving problems with <strong>AI and data.</strong></span>
+                </p>
+            </figure>
         </div>
     </section>
 
