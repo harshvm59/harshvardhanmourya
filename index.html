@@ -283,7 +283,7 @@
            ============================================ */
         .hero {
             min-height: auto;
-            padding: 180px 0 48px;
+            padding: 116px 0 48px;
             display: flex;
             align-items: center;
             position: relative;
@@ -1576,7 +1576,7 @@
             /* Hero — compact for mobile */
             .hero {
                 min-height: auto;
-                padding: 120px 0 32px;
+                padding: 96px 0 32px;
             }
             .hero .container { padding: 0 20px; }
             .hero-content { max-width: 100%; }
@@ -2030,11 +2030,11 @@
                 position: absolute;
                 inset: 0 auto auto 0;
                 width: 5.625rem;
-                height: 128rem;
+                height: 112rem;
             }
             #experience .hvm-trajectory ol {
                 display: grid;
-                grid-template-rows: repeat(16, 8rem);
+                grid-template-rows: repeat(14, 8rem);
                 padding-left: 6rem;
                 align-items: center;
             }
@@ -2121,6 +2121,210 @@
         .no-js .portfolio-dropdown-content { max-height: none; overflow: visible; padding-top: .75rem; }
         .no-js .carousel-wrapper { padding-inline: 0; }
         .no-js .testimonial-track { display: grid; gap: 1rem; }
+        /* One repeat spans 140% of a line. Only the ink changes, never the glyphs. */
+        @keyframes hvmInk {
+            from { background-position: 350% 0, 350% 0, 350% 0, 0 0; }
+            to   { background-position: 0 0, 0 0, 0 0, 0 0; }
+        }
+        @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+            #hero:not([data-signal]) #heroName[data-ink] .hero-line {
+                background-image:
+                    radial-gradient(circle at 82% 38%, rgba(201,233,255,.13), transparent .055em),
+                    radial-gradient(circle at 86% 65%, rgba(185,219,255,.11), transparent .042em),
+                    linear-gradient(101deg, transparent 70%, rgba(26,46,144,.68) 76%,
+                        rgba(35,88,204,.58) 80%, rgba(63,145,246,.42) 84%,
+                        rgba(79,134,243,.34) 86%, rgba(72,38,158,.64) 91%, transparent 98%),
+                    var(--gradient-1);
+                background-size: 140% 100%, 140% 100%, 140% 100%, 100% 100%;
+                background-repeat: repeat-x;
+                animation: hvmInk 7s linear infinite both;
+            }
+            #hero:not([data-signal]) #heroName[data-ink] .hero-line + .hero-line { animation-delay: 1.6s; }
+            #hero:not([data-signal]) #heroName[data-ink="still"] .hero-line { animation-play-state: paused; }
+        }
+        #namePlayback {
+            background: none;
+            border: 0;
+            padding: 0 .5rem;
+            min-height: 44px;
+            font: 500 .85rem/1.4 var(--font-body);
+            color: #405476;
+            text-decoration: underline;
+            text-decoration-color: #a1b1c8;
+            text-underline-offset: .24em;
+            scroll-margin-block: 5rem 1rem;
+        }
+        #namePlayback:hover, #namePlayback:focus-visible { color: #004f9f; text-decoration-color: currentColor; }
+        #namePlayback:focus-visible { outline: 2px solid #164984; outline-offset: 1px; }
+        #namePlayback[hidden] { display: none; }
+        @media (prefers-reduced-motion: reduce), (forced-colors: active), print {
+            #namePlayback { display: none; }
+        }
+        /* Résumé typography and neutral surfaces */
+        :root {
+            --bg-primary: #fff;
+            --bg-secondary: #f5f6f8;
+            --text-primary: #171b23;
+            --text-secondary: #414c5d;
+            --text-muted: #535e6e;
+            --accent: #005bb8;
+            --border-subtle: #dce1e8;
+            --paper-radius: clamp(18px, 2vw, 26px);
+        }
+        html { scroll-padding-top: 5rem; }
+        body { -webkit-font-smoothing: antialiased; }
+        #navbar, #navbar.scrolled { background: rgb(255 255 255 / 91%); border-color: #e7eaf0; }
+        #navbar .nav-links a { font-weight: 500; }
+        #navbar .nav-links a:hover, .project-link:hover { color: #004688; }
+        #navbar .nav-links.active { background: white; }
+        .nav-hamburger span { background: var(--text-primary); }
+        .scroll-progress { height: 2px; }
+        .hero { background: linear-gradient(180deg,#f3f7ff 0%,#fbfbff 52%,white); }
+        .hero::after, .hero-accent, .section-divider { display: none; }
+        .hero .hero-badge { background: #fff; border-color: #dce4ee; letter-spacing: .035em; }
+        .hero .hero-badge .dot { background: #15764d; animation: none; }
+        .hero .hero-typing { color: #242e40; font-weight: 600; margin: 0 auto 12px; letter-spacing: -.02em; }
+        .hero .hero-tagline { max-width: 38rem; line-height: 1.58; text-wrap: balance; }
+        .hero-metric-value, .stat-number, .topmate-stat-number { font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+        .hero-metric-label { color: #475569; }
+        .btn, .connect-social-link { min-height: 44px; border-radius: 999px; }
+        .btn-primary { box-shadow: none; background: var(--accent); }
+        .btn-secondary { background: white; border-color: #aac4de; color: #0056ad; }
+        .hero-socials .social-icon { background: transparent; border-color: transparent; color: #41516a; width: 44px; height: 44px; }
+        .hero-socials .social-icon:hover { color: #005bb8; background: #ebf3ff; }
+        section:not(.hero) { padding-block: clamp(3.75rem, 7.5vw, 7.75rem); }
+        section#about { background: white; padding-top: clamp(1.75rem, 3vw, 3.25rem); }
+        #experience, #testimonials { background: var(--bg-secondary); }
+        #sidehustles, #connect { background: white; }
+        #projects { border-top: 1px solid var(--border-subtle); }
+        .section-label, .chrono-card-label { color: #175999; font-weight: 650; font-size: .78rem; letter-spacing: .13em; }
+        .section-title { font-size: clamp(1.95rem,4.3vw,3.6rem); font-weight: 700; letter-spacing: -.046em; max-width: 23ch; text-wrap: balance; margin-bottom: 1rem; }
+        .section-title .word { margin-right: .21em; }
+        .section-desc { max-width: 56ch; line-height: 1.55; margin-bottom: clamp(2rem,4vw,3.5rem); }
+        .about-avatar { justify-content: flex-start; margin-bottom: 1.5rem; }
+        .avatar-ring { width: 76px; height: 76px; padding: 1px; background: #b5cce7; }
+        .about-text p { line-height: 1.68; max-width: 56ch; }
+        .about-grid > * { min-width: 0; }
+        .about-stats { gap: 1px; background: var(--border-subtle); border: 1px solid var(--border-subtle); border-radius: var(--paper-radius); overflow: hidden; }
+        .about-stats .stat-card { background: #f8f9fb; border: none; border-radius: 0; box-shadow: none; padding: clamp(1.35rem,3.6vw,3.5rem) .5rem; }
+        .stat-number { font-size: clamp(1.65rem,3.4vw,3.3rem); color: #163b70; }
+        .stat-label { font-weight: 500; line-height: 1.4; }
+        .logos-strip { background: var(--bg-secondary); }
+        #experience .chrono-node:is(.active,:hover) .chrono-dot-wrap { border-color: #2b68ad; box-shadow: 0 0 0 4px #dceafb; transform: scale(1.09); }
+        #experience .chrono-dot-inner { animation: none; }
+        #experience .chrono-card { padding: clamp(1.35rem,3.5vw,3.25rem); border-radius: var(--paper-radius); box-shadow: none; border-color: var(--border-subtle); }
+        .chrono-card-title { font-size: clamp(1.35rem,2.5vw,2rem); line-height: 1.2; font-weight: 680; letter-spacing: -.032em; }
+        .chrono-card p { max-width: 78ch; line-height: 1.65; }
+        .chrono-card p + p { margin-top: .65em; }
+        .timeline-tag, .award-badge { white-space: normal; background: #eaf1f9; border-color: transparent; color: #304c70; }
+        #experience .hvm-trajectory .hvm-summary { box-shadow: none; }
+        .projects-grid { gap: clamp(1rem,1.8vw,1.5rem); }
+        :is(#sidehustles,#projects) .project-card {
+            min-width: 0; overflow-wrap: anywhere; padding: clamp(1.4rem,2.75vw,2.6rem);
+            background: #f6f7f9; border: 1px solid transparent; border-radius: var(--paper-radius);
+            box-shadow: none;
+        }
+        :is(#sidehustles,#projects) .project-card.golden-card { background: #eff4fc; border-color: #dae5f5; }
+        :is(#sidehustles,#projects) .project-card:is(:hover,:focus-within) { border-color: #bccde2; box-shadow: 0 8px 24px #1a325009; }
+        :is(#sidehustles,#projects) .project-card::before { display: none; }
+        .project-card .project-icon { width: 44px; height: 44px; background: #fff !important; border-radius: 14px; font-size: 1.4rem; }
+        .project-card h3 { font-size: clamp(1.25rem,1.75vw,1.55rem); letter-spacing: -.03em; line-height: 1.23; }
+        .project-card p { font-size: 1rem; line-height: 1.6; max-width: 54ch; }
+        .project-card .project-link { color: var(--accent) !important; min-height: 40px; }
+        .project-link:hover { text-decoration: underline; text-underline-offset: .2em; }
+        .portfolio-toggle, .topmate-badge, .carousel-nav, .connect-social-link { background: white; color: #243d62; border: 1px solid #bdcadd; min-height: 44px; }
+        :is(.portfolio-toggle,.topmate-badge,.carousel-nav,.connect-social-link):hover { background: #e9f1fc; color: #123968; border-color: #8eabc9; }
+        #testimonials .testimonial-card { border: 0; border-radius: var(--paper-radius); box-shadow: none; padding: clamp(1.35rem,3vw,2.75rem); display: flex; flex-direction: column; }
+        .testimonial-quote { display: none; }
+        .testimonial-star { color: #97620c; }
+        .testimonial-text { font-size: clamp(1rem,1.45vw,1.24rem); font-style: normal; line-height: 1.52; letter-spacing: -.015em; color: var(--text-primary); padding-bottom: 1rem; }
+        .testimonial-author { margin-top: auto; }
+        .testimonial-role { font-size: .875rem; }
+        .connect .section-title { max-width: 20ch; }
+        .connect .section-desc { text-wrap: balance; }
+        .connect-cta { margin-bottom: 2rem; }
+        .footer { color: var(--text-muted); border-top: 1px solid var(--border-subtle); }
+        @media (min-width: 1100px) {
+            .about-grid { gap: 7%; }
+            #projects .projects-grid { grid-template-columns: repeat(6,minmax(0,1fr)); }
+            #projects .project-card { grid-column: span 2; }
+            #projects .project-card:nth-child(-n+2) { grid-column: span 3; }
+            #projects .project-card:nth-child(-n+2) h3 { font-size: 1.85rem; }
+        }
+        @media (min-width: 769px) and (max-width: 1099px) {
+            #projects .projects-grid, #sidehustles .projects-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+            .projects-grid .project-card:last-child { grid-column: 1 / -1; }
+        }
+        @media (max-width: 768px) {
+            .hero .hero-socials { gap: clamp(0px,1vw,8px); flex-wrap: wrap; }
+            .hero .hero-metrics { width: 100%; gap: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+            .hero-metric-label { font-size: .72rem; letter-spacing: .01em; }
+            .hero .hero-tagline { font-size: 1rem; }
+            .hero-metric-value { font-size: clamp(1.1rem,5vw,1.45rem); }
+            .about-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+            .about-stats .stat-label { font-size: .79rem; }
+            .chrono-card, .testimonial-card, .connect-social-link { overflow-wrap: anywhere; }
+            .section-desc { font-size: 1rem; }
+            .section-title { overflow-wrap: anywhere; }
+            .testimonial-card .testimonial-text { font-size: 1rem; }
+            .topmate-stats, .connect-socials { flex-wrap: wrap; }
+        }
+        /* A local change in ink follows the reader. Keep the original two text nodes. */
+        #heroName:focus-visible { outline: 2px solid #275ba4; outline-offset: 6px; border-radius: 8px; }
+        @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+            #hero:not([data-signal]) #heroName[data-ink="live"][data-response] .hero-line {
+                --gradient-1:
+                    linear-gradient(102deg,
+                        transparent calc(var(--spot) - 2.5em),
+                        rgba(33,39,119,var(--depth)) calc(var(--spot) - 1em),
+                        rgba(0,94,195,var(--depth)) calc(var(--spot) - .42em),
+                        rgba(53,125,228,var(--depth)) calc(var(--spot) - .12em),
+                        rgba(17,72,177,var(--depth)) var(--spot),
+                        rgba(68,116,225,var(--depth)) calc(var(--spot) + .12em),
+                        rgba(74,39,172,var(--depth)) calc(var(--spot) + .63em),
+                        transparent calc(var(--spot) + 2.5em)),
+                    linear-gradient(135deg,#0066cc,#7055c4);
+                background-size: 140% 100%, 140% 100%, 140% 100%, 100% 100%, 100% 100%;
+            }
+        }
+        #testimonials .testimonial-dots { gap: 0; flex-wrap: wrap; }
+        #testimonials .testimonial-dot { width: 26px; height: 30px; background: radial-gradient(circle,#758298 3px,transparent 4px); transform: none; }
+        #testimonials .testimonial-dot.active { background: radial-gradient(circle,#005bb8 5px,transparent 6px); }
+        @media (max-width: 768px) {
+            html:not(.no-js) #testimonialCarousel { padding: 0 0 3.5rem; }
+            #testimonialCarousel .carousel-nav { top: auto; bottom: 0; width: 44px; height: 44px; transform: none; }
+            #testimonialCarousel .testimonial-slide { padding-inline: 0; }
+            #experience .chrono-node { min-width: 0; flex: 1; }
+            #experience .chrono-year { font-size: .7rem; }
+            #experience .chrono-dot-wrap { width: 30px; height: 30px; }
+        }
+        /* Separate the lines optically, without changing the heading's layout box. */
+        @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+            #hero:not([data-signal]) #heroName[data-ink="live"] .hero-line {
+                transition: transform 490ms cubic-bezier(.18,.8,.22,1), filter 400ms ease;
+                transform-origin: center;
+            }
+            #hero:not([data-signal]) #heroName[data-ink="live"][data-lift] .hero-line {
+                transform: translateY(-.075em) scale(1.045);
+                filter: drop-shadow(0 .09em .135em rgba(29,65,161,.21));
+                transition-duration: 330ms;
+            }
+            #hero:not([data-signal]) #heroName[data-ink="live"][data-lift] .hero-line + .hero-line {
+                transform: translateY(.04em) scale(1.095);
+                transition-delay: 55ms;
+            }
+            @media (max-width: 600px) {
+                #hero:not([data-signal]) #heroName[data-ink="live"][data-lift] .hero-line:first-child {
+                    transform: translateY(-.11em) scale(1.035);
+                }
+            }
+        }
+        @media (max-width: 22em) {
+            #experience .hvm-trajectory li small.hvm-analytics {
+                font-size: .875rem;
+                letter-spacing: -.015em;
+            }
+        }
     </style>
 </head>
 <body>
@@ -2401,29 +2605,6 @@
         <div class="container">
             <div class="about-grid">
                 <div class="about-text reveal">
-                    <div class="about-avatar">
-                        <div class="avatar-ring">
-                            <div class="avatar-inner">
-                                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-                                    <defs>
-                                        <linearGradient id="avatarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                            <stop offset="0%" style="stop-color:#2997ff;stop-opacity:0.15"/>
-                                            <stop offset="100%" style="stop-color:#64d2ff;stop-opacity:0.08"/>
-                                        </linearGradient>
-                                        <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                            <stop offset="0%" style="stop-color:#2997ff"/>
-                                            <stop offset="100%" style="stop-color:#64d2ff"/>
-                                        </linearGradient>
-                                    </defs>
-                                    <rect width="120" height="120" fill="#1d1d1f"/>
-                                    <circle cx="60" cy="60" r="50" fill="url(#avatarGrad)" stroke="rgba(41,151,255,0.1)" stroke-width="0.5"/>
-                                    <polygon points="60,18 95,42 82,82 38,82 25,42" fill="none" stroke="rgba(41,151,255,0.12)" stroke-width="0.8"/>
-                                    <polygon points="60,28 85,47 76,78 44,78 35,47" fill="none" stroke="rgba(100,210,255,0.08)" stroke-width="0.5"/>
-                                    <text x="60" y="66" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700" fill="url(#textGrad)">HVM</text>
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
                     <div class="section-label">About</div>
                     <h2 class="section-title">Not your average corporate guy.</h2>
                     <div class="section-divider"></div>
@@ -2593,14 +2774,14 @@
                     <h3 id="hvm-path-title">How I became a <span>generalist.</span></h3>
                 </figcaption>
                 <!-- Year positions are linear. The vertical bend carries no score. -->
-                <svg class="hvm-wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 536" aria-hidden="true" focusable="false" fill="none">
+                <svg class="hvm-wide" xmlns="http://www.w3.org/2000/svg" viewBox="135 -52 1065 588" aria-hidden="true" focusable="false" fill="none">
                     <defs>
                         <linearGradient id="hvm-ink" x1="0%" y1="0%" x2="100%" y2="0%">
                             <stop stop-color="#0066cc"/><stop offset=".6" stop-color="#3364c8"/><stop offset="1" stop-color="#7055c4"/>
                         </linearGradient>
                         <circle id="hvm-dot" r="7" fill="#fff" stroke="#1666bd" stroke-width="3"/>
-                        <path id="hvm-silk-a" d="M40 336 C196 277 225 178 378 260 S570 206 684 179 S814 274 914 180 S1049 185 1160 99"/>
-                        <path id="hvm-silk-b" d="M40 336 C206 283 247 270 386 282 S548 223 660 228 S773 117 921 165 C1010 188 1095 127 1160 99"/>
+                        <path id="hvm-silk-a" d="M200 278 C252 219 313 225 378 260 S570 206 684 179 S814 274 914 180 S1049 185 1160 99"/>
+                        <path id="hvm-silk-b" d="M200 278 C266 267 320 276 386 282 S548 223 660 228 S773 117 921 165 C1010 188 1095 127 1160 99"/>
                     </defs>
                     <g stroke="#b7c8dd" stroke-width="1.15" stroke-dasharray="2 5" stroke-linecap="round">
                         <path d="M200 296V480 M360 310V330 M360 434V480 M520 285V305 M520 403V480 M680 230V283 M680 412V480 M840 232V283 M840 412V480 M1000 362V480 M1160 133V480"/>
@@ -2608,26 +2789,25 @@
                     <g stroke-linecap="round" stroke-linejoin="round">
                         <g stroke="#3588df" opacity=".30" stroke-width="1.2">
                             <use href="#hvm-silk-a"/>
-                            <use href="#hvm-silk-a" transform="translate(40 336) skewY(-.45) scale(1 .963) translate(-40 -336)"/>
-                            <use href="#hvm-silk-a" transform="translate(40 336) skewY(-.91) scale(1 .925) translate(-40 -336)"/>
-                            <use href="#hvm-silk-a" transform="translate(40 336) skewY(-1.36) scale(1 .888) translate(-40 -336)"/>
-                            <use href="#hvm-silk-a" transform="translate(40 336) skewY(-1.82) scale(1 .85) translate(-40 -336)"/>
+                            <use href="#hvm-silk-a" transform="translate(200 278) skewY(-.45) scale(1 .963) translate(-200 -278)"/>
+                            <use href="#hvm-silk-a" transform="translate(200 278) skewY(-.91) scale(1 .925) translate(-200 -278)"/>
+                            <use href="#hvm-silk-a" transform="translate(200 278) skewY(-1.36) scale(1 .888) translate(-200 -278)"/>
+                            <use href="#hvm-silk-a" transform="translate(200 278) skewY(-1.82) scale(1 .85) translate(-200 -278)"/>
                         </g>
                         <g stroke="#8069ce" opacity=".33" stroke-width="1.15">
                             <use href="#hvm-silk-b"/>
-                            <use href="#hvm-silk-b" transform="translate(40 336) skewY(.65) scale(1 1.054) translate(-40 -336)"/>
-                            <use href="#hvm-silk-b" transform="translate(40 336) skewY(1.3) scale(1 1.107) translate(-40 -336)"/>
-                            <use href="#hvm-silk-b" transform="translate(40 336) skewY(1.95) scale(1 1.161) translate(-40 -336)"/>
-                            <use href="#hvm-silk-b" transform="translate(40 336) skewY(2.6) scale(1 1.215) translate(-40 -336)"/>
+                            <use href="#hvm-silk-b" transform="translate(200 278) skewY(.65) scale(1 1.054) translate(-200 -278)"/>
+                            <use href="#hvm-silk-b" transform="translate(200 278) skewY(1.3) scale(1 1.107) translate(-200 -278)"/>
+                            <use href="#hvm-silk-b" transform="translate(200 278) skewY(1.95) scale(1 1.161) translate(-200 -278)"/>
+                            <use href="#hvm-silk-b" transform="translate(200 278) skewY(2.6) scale(1 1.215) translate(-200 -278)"/>
                         </g>
-                        <path stroke="url(#hvm-ink)" stroke-width="4" d="M40 336 C94 322 146 294 200 278 S301 255 360 269 S468 286 520 262 Q560 249 600 229 C660 199 686 184 760 191 C793 194 815 199 840 194 C905 181 922 148 1000 140 S1088 149 1160 99"/>
+                        <path stroke="url(#hvm-ink)" stroke-width="4" d="M200 278 C254 262 301 255 360 269 S468 286 520 262 Q560 249 600 229 C660 199 686 184 760 191 C793 194 815 199 840 194 C905 181 922 148 1000 140 S1088 149 1160 99"/>
                         <g stroke="#8ca4c2" stroke-width="1.5">
-                            <path d="M40 350V379 M200 266V205 M520 262C487 222 414 241 414 179 M520 262C522 208 544 200 544 135 M600 242C600 280 566 271 566 309 M680 182C680 157 673 148 673 111 M760 204V278 M840 181C840 143 881 155 881 123 M1000 154C1000 202 1024 190 1024 229 M1160 70V56"/>
+                            <path d="M200 266V203 M520 262C487 222 414 241 414 179 M520 262C522 208 544 200 544 135 M600 242C600 280 566 271 566 309 M680 182C680 157 673 148 673 111 M760 204V278 M840 181C840 143 881 155 881 123 M1000 154C1000 202 1024 190 1024 229 M1160 70V56"/>
                         </g>
                         <g stroke="#7055c4" stroke-width="1.6">
                             <path d="M360 326V335H440V326"/>
                         </g>
-                        <use href="#hvm-dot" x="40" y="336"/><circle cx="40" cy="336" r="2.8" fill="#1666bd"/>
                         <use href="#hvm-dot" x="200" y="278"/><use href="#hvm-dot" x="520" y="262"/>
                         <use href="#hvm-dot" x="600" y="229"/><use href="#hvm-dot" x="680" y="195"/><use href="#hvm-dot" x="760" y="191"/>
                         <use href="#hvm-dot" x="840" y="194"/><use href="#hvm-dot" x="1000" y="140"/>
@@ -2638,14 +2818,12 @@
                         </g>
                     </g>
                     <g text-anchor="start">
-                        <text x="17" y="406" font-size="17" fill="#0066cc" font-weight="550">Approx. 2012–14</text>
-                        <text x="17" y="431" font-size="19" fill="#1d2939" font-weight="650" letter-spacing="-.42">Classes 10–12</text>
-                        <text x="17" y="455" font-size="17" fill="#46566b" font-weight="400">PCM + Economics</text>
-                    </g>
-                    <g text-anchor="middle">
-                        <text x="200" y="138" font-size="17" fill="#0066cc" font-weight="550">2014–18</text>
-                        <text x="200" y="163" font-size="19" fill="#1d2939" font-weight="650" letter-spacing="-.42">Mechanical Engineering</text>
-                        <text x="200" y="187" font-size="17" fill="#46566b" font-weight="400">I also worked on social events.</text>
+                        <text x="155" y="42" font-size="17" fill="#0066cc" font-weight="550">2014–18</text>
+                        <text x="155" y="69" font-size="19" fill="#1d2939" font-weight="650" letter-spacing="-.42">Mechanical Engineering</text>
+                        <text x="155" y="99" font-size="17" fill="#46566b" font-weight="400">Built Formula One race car</text>
+                        <text x="155" y="126" font-size="17" fill="#46566b" font-weight="400">Marketing</text>
+                        <text x="155" y="153" font-size="17" fill="#46566b" font-weight="400">Learned sales</text>
+                        <text x="155" y="180" font-size="17" fill="#46566b" font-weight="400">Worked on social events</text>
                     </g>
                     <g text-anchor="middle">
                         <text x="386" y="363" font-size="17" fill="#6248b1" font-weight="550">2016–17</text>
@@ -2677,10 +2855,9 @@
                         <text x="760" y="378" font-size="17" fill="#6248b1" font-weight="500" font-style="italic">Strategy × data</text>
                     </g>
                     <g text-anchor="middle">
-                        <text x="881" y="25" font-size="17" fill="#0066cc" font-weight="550">2022–24</text>
-                        <text x="881" y="50" font-size="19" fill="#1d2939" font-weight="650" letter-spacing="-.42">Senior Business</text>
-                        <text x="881" y="75" font-size="19" fill="#1d2939" font-weight="650" letter-spacing="-.42">Analyst</text>
-                        <text x="881" y="99" font-size="17" fill="#46566b" font-weight="400">Growth · large projects</text>
+                        <text x="881" y="44" font-size="18" fill="#0066cc" font-weight="550">2022–24</text>
+                        <text x="881" y="71" font-size="20" fill="#1d2939" font-weight="650" letter-spacing="-.42">Senior Business Analyst</text>
+                        <text x="881" y="99" font-size="18" fill="#46566b" font-weight="400">Predictive &amp; user analytics.</text>
                     </g>
                     <g text-anchor="middle">
                         <text x="1024" y="254" font-size="17" fill="#0066cc" font-weight="550">2024–26</text>
@@ -2689,13 +2866,14 @@
                         <text x="1024" y="328" font-size="17" fill="#46566b" font-weight="400">at a $1B scale</text>
                     </g>
                     <g text-anchor="end">
-                        <text x="1182" y="17" font-size="17" fill="#6248b1" font-weight="550">2026–present</text>
-                        <text x="1182" y="42" font-size="26" fill="#6248b1" font-weight="650" letter-spacing="-.42">Generalist</text>
+                        <text x="1182" y="-15" font-size="17" fill="#6248b1" font-weight="550">2026–present</text>
+                        <text x="1182" y="18" font-size="26" fill="#6248b1" font-weight="650" letter-spacing="-.42">Generalist</text>
+                        <text x="1182" y="43" font-size="18" fill="#46566b" font-weight="400">AI problem solver</text>
                     </g>
-                    <path d="M40 491H1160 M120 485V491 M280 485V491 M440 485V491 M600 485V491 M760 485V491 M920 485V491 M1080 485V491" stroke="#94a8bf" stroke-width="1.5"/>
-                    <path d="M40 480V493 M200 480V493 M360 480V493 M520 480V493 M680 480V493 M840 480V493 M1000 480V493 M1160 480V493" stroke="#607a99" stroke-width="1.75"/>
+                    <path d="M200 491H1160 M280 485V491 M440 485V491 M600 485V491 M760 485V491 M920 485V491 M1080 485V491" stroke="#94a8bf" stroke-width="1.5"/>
+                    <path d="M200 480V493 M360 480V493 M520 480V493 M680 480V493 M840 480V493 M1000 480V493 M1160 480V493" stroke="#607a99" stroke-width="1.75"/>
                     <g fill="#46566b" font-size="18" font-weight="550" text-anchor="middle">
-                        <text x="40" y="524">2012</text><text x="200" y="524">2014</text>
+                        <text x="200" y="524">2014</text>
                         <text x="360" y="524">2016</text><text x="520" y="524">2018</text>
                         <text x="680" y="524">2020</text><text x="840" y="524">2022</text>
                         <text x="1000" y="524">2024</text><text x="1160" y="524">2026</text>
@@ -2703,11 +2881,10 @@
                 </svg>
                 <div class="hvm-sequence">
                     <!-- The mobile rail uses 8rem per year, the same spacing as the list rows. -->
-                    <svg class="hvm-rail" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 2048" fill="none" aria-hidden="true" focusable="false">
-                        <path stroke="#adc0d6" d="M38 128V1920 M38 256h4 M38 512h4 M38 768h4 M38 1024h4 M38 1280h4 M38 1536h4 M38 1792h4"/>
-                        <path stroke="#607a99" stroke-width="1.5" d="M36 128h8 M36 384h8 M36 640h8 M36 896h8 M36 1152h8 M36 1408h8 M36 1664h8 M36 1920h8"/>
+                    <svg class="hvm-rail" xmlns="http://www.w3.org/2000/svg" viewBox="0 256 90 1792" fill="none" aria-hidden="true" focusable="false">
+                        <path stroke="#adc0d6" d="M38 384V1920 M38 512h4 M38 768h4 M38 1024h4 M38 1280h4 M38 1536h4 M38 1792h4"/>
+                        <path stroke="#607a99" stroke-width="1.5" d="M36 384h8 M36 640h8 M36 896h8 M36 1152h8 M36 1408h8 M36 1664h8 M36 1920h8"/>
                         <g fill="#46566b" font-size="13" text-anchor="end" font-weight="550">
-                        <text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="133">2012</text>
                         <text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="389">2014</text>
                         <text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="645">2016</text>
                         <text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="901">2018</text>
@@ -2720,37 +2897,38 @@
                                                     <linearGradient id="hvm-rise" x1="0%" y1="0%" x2="0%" y2="100%">
                                                         <stop stop-color="#0066cc"/><stop offset="1" stop-color="#7055c4"/>
                                                     </linearGradient>
-                                                    <path id="hvm-filament" d="M62 80 C89 230 35 320 56 453 S95 651 61 765 S92 1000 64 1200"/>
+                                                    <path id="hvm-filament" d="M67 240 C56 300 43 370 56 453 S95 651 61 765 S92 1000 64 1200"/>
                                                 </defs>
                                                 <g transform="scale(1 1.6)"><g stroke="#659dd8" stroke-width=".9" opacity=".42">
                                                     <use href="#hvm-filament"/><use href="#hvm-filament" x="2"/><use href="#hvm-filament" x="4"/>
                                                 </g>
                                                 <g stroke="#9e89df" stroke-width=".9" opacity=".46">
-                                                    <path d="M62 80C30 208 81 359 73 478S48 612 65 763S39 1073 64 1200"/>
-                                                    <path d="M62 80C37 208 86 359 75 478S42 612 62 763S47 1073 64 1200"/>
-                                                    <path d="M62 80C43 208 91 359 77 478S36 612 59 763S55 1073 64 1200"/>
+                                                    <path d="M67 240C73 306 81 359 73 478S48 612 65 763S39 1073 64 1200"/>
+                                                    <path d="M67 240C77 306 86 359 75 478S42 612 62 763S47 1073 64 1200"/>
+                                                    <path d="M67 240C81 306 91 359 77 478S36 612 59 763S55 1073 64 1200"/>
                                                 </g>
                         </g>
-                        <path stroke="url(#hvm-rise)" stroke-width="2.9" d="M62 128 C62 256 67 256 67 384 C67 512 57 512 57 640 C57 768 67 768 67 896 C67 960 69 960 69 1024 C69 1088 64 1088 64 1152 C64 1216 59 1216 59 1280 C59 1344 61 1344 61 1408 C61 1536 66 1536 66 1664 C66 1792 64 1792 64 1920"/>
-                        <path stroke="#8ba6c6" stroke-width="1.5" d="M70 128H87 M75 384H87 M67 896C79 896 76 848 87 848 M67 896C79 896 76 944 87 944 M69 1024Q77 1024 87 1040 M72 1152H87 M67 1280H87 M69 1408H87 M74 1664H87 M82 1920H87"/>
+                        <path stroke="url(#hvm-rise)" stroke-width="2.9" d="M67 384 C67 512 57 512 57 640 C57 768 67 768 67 896 C67 960 69 960 69 1024 C69 1088 64 1088 64 1152 C64 1216 59 1216 59 1280 C59 1344 61 1344 61 1408 C61 1536 66 1536 66 1664 C66 1792 64 1792 64 1920"/>
+                        <path stroke="#8ba6c6" stroke-width="1.5" d="M75 384H87 M67 896C79 896 76 848 87 848 M67 896C79 896 76 944 87 944 M69 1024Q77 1024 87 1040 M72 1152H87 M67 1280H87 M69 1408C80 1408 74 1472 87 1472 M74 1664H87 M82 1920H87"/>
                         <path d="M77 640H84V768H77" stroke="#7055c4" stroke-width="1.5"/>
-                        <g fill="white" stroke="#1666bd" stroke-width="2.5"><circle cx="62" cy="128" r="5.2"/><circle cx="67" cy="384" r="5.2"/><circle cx="67" cy="896" r="5.2"/><circle cx="69" cy="1024" r="5.2"/><circle cx="64" cy="1152" r="5.2"/><circle cx="59" cy="1280" r="5.2"/><circle cx="61" cy="1408" r="5.2"/><circle cx="66" cy="1664" r="5.2"/></g>
-                        <circle cx="62" cy="128" r="2" fill="#1666bd"/>
+                        <g fill="white" stroke="#1666bd" stroke-width="2.5"><circle cx="67" cy="384" r="5.2"/><circle cx="67" cy="896" r="5.2"/><circle cx="69" cy="1024" r="5.2"/><circle cx="64" cy="1152" r="5.2"/><circle cx="59" cy="1280" r="5.2"/><circle cx="61" cy="1408" r="5.2"/><circle cx="66" cy="1664" r="5.2"/></g>
+                        <circle cx="67" cy="384" r="2" fill="#1666bd"/>
                         <circle cx="64" cy="1920" r="16" stroke="#b9afe5" fill="#7055c4" fill-opacity=".1"/>
                         <circle cx="64" cy="1920" r="7" fill="#7055c4" stroke="#fff" stroke-width="2.5"/>
                     </svg>
-                    <ol role="list" aria-label="Skill trajectory from 2012 to 2026">
-                        <li style="--hvm-row:1/3;--hvm-offset:0rem"><span>Approx. 2012–14</span><b>Classes 10–12</b><small>PCM + Economics</small></li>
-                        <li style="--hvm-row:3/5;--hvm-offset:0rem"><span>2014–18</span><b>Mechanical Engineering</b><small>I also worked on social events.</small></li>
-                        <li class="hvm-parallel" style="--hvm-row:5/7;--hvm-offset:4rem"><span>2016–17</span><b>Startup work</b><small>During engineering</small></li>
-                        <li style="--hvm-row:7/9;--hvm-offset:-3rem"><span>2018–19</span><b>B2B sales</b></li>
-                        <li style="--hvm-row:7/9;--hvm-offset:3rem"><span>2018</span><b>Internship</b></li>
-                        <li style="--hvm-row:8/10;--hvm-offset:1rem"><span>2019–20</span><b>Operations management</b></li>
-                        <li style="--hvm-row:9/11;--hvm-offset:0rem"><span>2020–21</span><b>Category manager</b></li>
-                        <li style="--hvm-row:10/12;--hvm-offset:0rem"><span>2021–22</span><b>Senior Category Manager</b><small class="hvm-transition">Strategy × data</small></li>
-                        <li style="--hvm-row:11/13;--hvm-offset:0rem"><span>2022–24</span><b>Senior Business Analyst</b><small>Growth · large projects</small></li>
-                        <li style="--hvm-row:13/15;--hvm-offset:0rem"><span>2024–26</span><b>Storytelling ×<br>Senior Program Manager</b><small>at a $1B scale</small></li>
-                        <li style="--hvm-row:15/17;--hvm-offset:0rem"><span>2026–present</span><b>Generalist</b></li>
+                    <ol role="list" aria-label="Skill trajectory from 2014 to 2026">
+                        <li style="--hvm-row:1/3;--hvm-offset:0rem"><span>2014–18</span><b>Mechanical Engineering</b><small>Built Formula One race car</small><small>Marketing</small><small>Learned sales</small><small>Worked on social events</small></li>
+                        <li class="hvm-parallel" style="--hvm-row:3/5;--hvm-offset:4rem"><span>2016–17</span><b>Startup work</b><small>During engineering</small></li>
+                        <li style="--hvm-row:5/7;--hvm-offset:-3rem"><span>2018–19</span><b>B2B sales</b></li>
+                        <li style="--hvm-row:5/7;--hvm-offset:3rem"><span>2018</span><b>Internship</b></li>
+                        <li style="--hvm-row:6/8;--hvm-offset:1rem"><span>2019–20</span><b>Operations management</b></li>
+                        <li style="--hvm-row:7/9;--hvm-offset:0rem"><span>2020–21</span><b>Category manager</b></li>
+                        <li style="--hvm-row:8/10;--hvm-offset:0rem"><span>2021–22</span><b>Senior Category Manager</b><small class="hvm-transition">Strategy × data</small></li>
+                        <li style="--hvm-row:9/11;--hvm-offset:4rem"><span>2022–24</span><b>Senior Business Analyst</b>
+                            <small class="hvm-analytics">Predictive &amp; user analytics.</small>
+                        </li>
+                        <li style="--hvm-row:11/13;--hvm-offset:0rem"><span>2024–26</span><b>Storytelling ×<br>Senior Program Manager</b><small>at a $1B scale</small></li>
+                        <li style="--hvm-row:13/15;--hvm-offset:0rem"><span>2026–present</span><b>Generalist</b><small>AI problem solver</small></li>
                     </ol>
                 </div>
                 <div class="hvm-summary">
@@ -3059,8 +3237,121 @@
     <footer class="footer">
         <div class="container">
             <p>&copy; 2025 Harsh Vardhan Mourya. Built different, stays different.</p>
+            <button hidden type="button" id="namePlayback">Pause name motion</button>
         </div>
     </footer>
+
+    <script id="namePlaybackScript">
+    (() => {
+        const heading = document.getElementById('heroName');
+        const control = document.getElementById('namePlayback');
+        if (!heading || !control || !window.matchMedia || !window.CSS ||
+            !CSS.supports('(background-clip: text) or (-webkit-background-clip: text)')) return;
+        const motion = matchMedia('screen and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
+        let enabled = true, visible = true, away = false;
+        function sync() {
+            control.hidden = !motion.matches;
+            const label = enabled ? 'Pause name motion' : 'Resume name motion';
+            if (control.textContent !== label) control.textContent = label;
+            if (!motion.matches) heading.removeAttribute('data-ink');
+            else heading.dataset.ink = enabled && visible && !document.hidden && !away ? 'live' : 'still';
+        }
+        control.addEventListener('click', () => { enabled = !enabled; sync(); });
+        document.addEventListener('visibilitychange', sync);
+        window.addEventListener('pagehide', () => { away = true; sync(); });
+        window.addEventListener('pageshow', () => { away = false; sync(); });
+        if (motion.addEventListener) motion.addEventListener('change', sync);
+        else motion.addListener(sync);
+        if (window.IntersectionObserver) {
+            new IntersectionObserver(entries => {
+                visible = entries[entries.length - 1].isIntersecting;
+                sync();
+            }).observe(heading);
+        }
+        sync();
+    })();
+    </script>
+
+    <script id="nameResponse">
+    (() => {
+        'use strict';
+        const title = document.getElementById('heroName');
+        const hero = document.getElementById('hero');
+        if (!title || !window.MutationObserver || !window.requestAnimationFrame) return;
+        const lines = Array.from(title.querySelectorAll('.hero-line'));
+        let frame = 0, last = 0, strength = 0, started = null, pointer = null;
+        let position = .5, echo = .5, box;
+        const live = () => title.dataset.ink === 'live' && !hero.hasAttribute('data-signal');
+        function reset() {
+            cancelAnimationFrame(frame);
+            frame = last = strength = 0;
+            started = pointer = null;
+            title.removeAttribute('data-response');
+            title.removeAttribute('data-lift');
+            title.style.removeProperty('--depth');
+            lines.forEach(line => line.style.removeProperty('--spot'));
+        }
+        function schedule() {
+            if (!frame) frame = requestAnimationFrame(draw);
+        }
+        function draw(now) {
+            frame = 0;
+            if (!live()) return reset();
+            const dt = last ? Math.min(64, now - last) : 16;
+            last = now;
+            const elapsed = started === null ? Infinity : now - started;
+            const over = pointer !== null;
+            const target = over ? pointer : elapsed < 1050 ? .06 + .88 * (1 - Math.cos(Math.PI * elapsed / 1050)) / 2 : position;
+            const gain = over || elapsed < 1050 ? 1 : 0;
+            if (gain) title.setAttribute('data-lift', '');
+            else title.removeAttribute('data-lift');
+            strength += (gain - strength) * (1 - Math.exp(-dt / (gain ? 90 : 145)));
+            position += (target - position) * (1 - Math.exp(-dt / 68));
+            echo += (position - echo) * (1 - Math.exp(-dt / 104));
+            if (!gain && strength < .004) return reset();
+            title.style.setProperty('--depth', (.96 * strength).toFixed(3));
+            lines.forEach((line, i) => line.style.setProperty('--spot', ((i ? echo : position) * 100).toFixed(2) + '%'));
+            title.setAttribute('data-response', '');
+            if (!over || strength < .998 || Math.abs(echo - target) > .001 || Math.abs(position - target) > .001) schedule();
+            else last = 0;
+        }
+        function follow(event) {
+            if (!live() || event.pointerType === 'touch') return;
+            if (pointer === null) box = lines[0].getBoundingClientRect();
+            started = null;
+            pointer = Math.min(1, Math.max(0, (event.clientX - box.left) / Math.max(1, box.width)));
+            if (!strength) position = echo = pointer;
+            schedule();
+        }
+        function sweep() {
+            if (!live() || pointer !== null) return;
+            if (!strength) position = echo = .06;
+            started = performance.now();
+            schedule();
+        }
+        function leave() {
+            pointer = started = null;
+            title.removeAttribute('data-lift');
+            if (strength) schedule();
+        }
+        function sync() {
+            if (title.hasAttribute('data-ink')) title.tabIndex = 0;
+            else title.removeAttribute('tabindex');
+            if (!live()) reset();
+        }
+        new MutationObserver(sync).observe(title, {attributes:true, attributeFilter:['data-ink']});
+        title.addEventListener('pointerenter', follow);
+        title.addEventListener('pointermove', follow, {passive:true});
+        title.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') leave(); });
+        title.addEventListener('pointercancel', leave);
+        title.addEventListener('click', sweep);
+        title.addEventListener('focus', () => { if (title.matches(':focus-visible')) sweep(); });
+        title.addEventListener('blur', leave);
+        window.addEventListener('resize', reset);
+        sync();
+    })();
+    </script>
+
 
     <!-- ==========================================
          JAVASCRIPT — ALL INTERACTIVE EFFECTS
