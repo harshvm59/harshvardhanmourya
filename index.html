@@ -2003,9 +2003,9 @@
             font-size: .9375rem;
             margin-top: .25rem;
         }
-        #experience .hvm-trajectory li.hvm-bridge,
+        #experience .hvm-trajectory li small.hvm-transition,
         #experience .hvm-trajectory li.hvm-parallel span { color: var(--hvm-violet); }
-        #experience .hvm-trajectory li.hvm-bridge { font-weight: 550; font-style: italic; }
+        #experience .hvm-trajectory li small.hvm-transition { font-weight: 550; font-style: italic; }
         #experience .hvm-trajectory li:last-child b { color: var(--accent); font-size: 1.4rem; }
         /* One ordered transcript serves screen readers on desktop and becomes the small-screen layout. */
         @media (min-width: 60em) {
@@ -2030,11 +2030,11 @@
                 position: absolute;
                 inset: 0 auto auto 0;
                 width: 5.625rem;
-                height: 80rem;
+                height: 128rem;
             }
             #experience .hvm-trajectory ol {
                 display: grid;
-                grid-template-rows: repeat(16, 5rem);
+                grid-template-rows: repeat(16, 8rem);
                 padding-left: 6rem;
                 align-items: center;
             }
@@ -2055,7 +2055,7 @@
                 margin: 1.75rem 0;
             }
             #experience .hvm-trajectory ol { display: block; padding-left: 0; }
-            #experience .hvm-trajectory li { margin: 0 0 1.25rem; }
+            #experience .hvm-trajectory li { position: static; margin: 0 0 1.25rem; }
         }
 
         /* Native links and the complete story are available before any scripts run. */
@@ -2603,7 +2603,7 @@
                         <path id="hvm-silk-b" d="M40 336 C206 283 247 270 386 282 S548 223 660 228 S773 117 921 165 C1010 188 1095 127 1160 99"/>
                     </defs>
                     <g stroke="#b7c8dd" stroke-width="1.15" stroke-dasharray="2 5" stroke-linecap="round">
-                        <path d="M200 296V480 M360 310V331 M360 417V480 M520 285V480 M680 268V480 M840 340V480 M1000 353V480 M1160 133V480"/>
+                        <path d="M200 296V480 M360 310V330 M360 434V480 M520 285V305 M520 403V480 M680 230V283 M680 412V480 M840 232V283 M840 412V480 M1000 362V480 M1160 133V480"/>
                     </g>
                     <g stroke-linecap="round" stroke-linejoin="round">
                         <g stroke="#3588df" opacity=".30" stroke-width="1.2">
@@ -2622,15 +2622,14 @@
                         </g>
                         <path stroke="url(#hvm-ink)" stroke-width="4" d="M40 336 C94 322 146 294 200 278 S301 255 360 269 S468 286 520 262 Q560 249 600 229 C660 199 686 184 760 191 C793 194 815 199 840 194 C905 181 922 148 1000 140 S1088 149 1160 99"/>
                         <g stroke="#8ca4c2" stroke-width="1.5">
-                            <path d="M40 350V379 M200 266V205 M520 249C520 205 466 217 466 172 M600 216V142 M600 242V318 M760 178C760 141 735 141 735 107 M840 181C840 153 888 153 888 121 M1000 154C1000 201 1036 188 1036 233 M1160 70V56"/>
+                            <path d="M40 350V379 M200 266V205 M520 262C487 222 414 241 414 179 M520 262C522 208 544 200 544 135 M600 242C600 280 566 271 566 309 M680 182C680 157 673 148 673 111 M760 204V278 M840 181C840 143 881 155 881 123 M1000 154C1000 202 1024 190 1024 229 M1160 70V56"/>
                         </g>
                         <g stroke="#7055c4" stroke-width="1.6">
-                            <path d="M360 340V349H440V340"/>
-                            <path d="M760 250C767 272 832 272 840 250 M830 254L840 250L843 260"/>
+                            <path d="M360 326V335H440V326"/>
                         </g>
                         <use href="#hvm-dot" x="40" y="336"/><circle cx="40" cy="336" r="2.8" fill="#1666bd"/>
                         <use href="#hvm-dot" x="200" y="278"/><use href="#hvm-dot" x="520" y="262"/>
-                        <use href="#hvm-dot" x="600" y="229"/><use href="#hvm-dot" x="760" y="191"/>
+                        <use href="#hvm-dot" x="600" y="229"/><use href="#hvm-dot" x="680" y="195"/><use href="#hvm-dot" x="760" y="191"/>
                         <use href="#hvm-dot" x="840" y="194"/><use href="#hvm-dot" x="1000" y="140"/>
                         <g transform="translate(1160 99)">
                             <circle r="24" stroke="#c6bde9" fill="#7055c4" fill-opacity=".06"/>
@@ -2638,30 +2637,60 @@
                             <circle r="9" fill="#7055c4" stroke="#fff" stroke-width="3"/>
                         </g>
                     </g>
-                    <g text-anchor="middle" font-size="16" font-weight="500" fill="#0066cc">
-                        <text x="17" y="406" text-anchor="start">Approx. 2012–14</text>
-                        <text x="200" y="138">2014–18</text>
-                        <text x="400" y="377" fill="#6248b1">2016–17</text>
-                        <text x="466" y="132">2018</text><text x="600" y="99">2019</text>
-                        <text x="600" y="350">2019–21</text><text x="735" y="62">2021–22</text>
-                        <text x="888" y="59">2022–24</text><text x="1036" y="260">2024–26</text>
-                        <text x="1182" y="16" text-anchor="end" fill="#6248b1">From 2026</text>
+                    <g text-anchor="start">
+                        <text x="17" y="406" font-size="17" fill="#0066cc" font-weight="550">Approx. 2012–14</text>
+                        <text x="17" y="431" font-size="19" fill="#1d2939" font-weight="650" letter-spacing="-.42">Classes 10–12</text>
+                        <text x="17" y="455" font-size="17" fill="#46566b" font-weight="400">PCM + Economics</text>
                     </g>
-                    <g text-anchor="middle" fill="#1d2939" font-size="19" font-weight="650" letter-spacing="-.42">
-                        <text x="17" y="434" text-anchor="start">Classes 10–12</text>
-                        <text x="200" y="165">Mechanical Engineering</text>
-                        <text x="400" y="403">Startup work</text>
-                        <text x="466" y="156">B2B sales</text><text x="600" y="124">Internship</text>
-                        <text x="600" y="376">Operations<tspan x="600" dy="23">management</tspan></text>
-                        <text x="735" y="88">Strategy roles</text><text x="888" y="85">Senior Business<tspan x="888" dy="23">Analyst</tspan></text>
-                        <text x="1036" y="286">Storytelling ×<tspan x="1036" dy="24">Senior Program Manager</tspan></text>
-                        <text x="1182" y="44" text-anchor="end" fill="#6248b1" font-size="26" letter-spacing="-.8">Generalist</text>
+                    <g text-anchor="middle">
+                        <text x="200" y="138" font-size="17" fill="#0066cc" font-weight="550">2014–18</text>
+                        <text x="200" y="163" font-size="19" fill="#1d2939" font-weight="650" letter-spacing="-.42">Mechanical Engineering</text>
+                        <text x="200" y="187" font-size="17" fill="#46566b" font-weight="400">I also worked on social events.</text>
                     </g>
-                    <g fill="#46566b" font-size="17" text-anchor="middle">
-                        <text x="17" y="459" text-anchor="start">PCM + Economics</text>
-                        <text x="200" y="190">I also worked on social events.</text>
-                        <text x="800" y="300" fill="#6248b1" font-style="italic" font-weight="500" font-size="19">Strategy × data</text>
-                        <text x="1036" y="337">at a $1B scale</text>
+                    <g text-anchor="middle">
+                        <text x="386" y="363" font-size="17" fill="#6248b1" font-weight="550">2016–17</text>
+                        <text x="386" y="388" font-size="19" fill="#1d2939" font-weight="650" letter-spacing="-.42">Startup work</text>
+                        <text x="386" y="412" font-size="17" fill="#46566b" font-weight="400">During engineering</text>
+                    </g>
+                    <g text-anchor="middle">
+                        <text x="414" y="137" font-size="17" fill="#0066cc" font-weight="550">2018–19</text>
+                        <text x="414" y="162" font-size="19" fill="#1d2939" font-weight="650" letter-spacing="-.42">B2B sales</text>
+                    </g>
+                    <g text-anchor="middle">
+                        <text x="544" y="90" font-size="17" fill="#0066cc" font-weight="550">2018</text>
+                        <text x="544" y="115" font-size="19" fill="#1d2939" font-weight="650" letter-spacing="-.42">Internship</text>
+                    </g>
+                    <g text-anchor="middle">
+                        <text x="566" y="334" font-size="17" fill="#0066cc" font-weight="550">2019–20</text>
+                        <text x="566" y="359" font-size="19" fill="#1d2939" font-weight="650" letter-spacing="-.42">Operations</text>
+                        <text x="566" y="384" font-size="19" fill="#1d2939" font-weight="650" letter-spacing="-.42">management</text>
+                    </g>
+                    <g text-anchor="middle">
+                        <text x="673" y="42" font-size="17" fill="#0066cc" font-weight="550">2020–21</text>
+                        <text x="673" y="67" font-size="19" fill="#1d2939" font-weight="650" letter-spacing="-.42">Category</text>
+                        <text x="673" y="92" font-size="19" fill="#1d2939" font-weight="650" letter-spacing="-.42">manager</text>
+                    </g>
+                    <g text-anchor="middle">
+                        <text x="760" y="304" font-size="17" fill="#0066cc" font-weight="550">2021–22</text>
+                        <text x="760" y="329" font-size="19" fill="#1d2939" font-weight="650" letter-spacing="-.42">Senior Category</text>
+                        <text x="760" y="354" font-size="19" fill="#1d2939" font-weight="650" letter-spacing="-.42">Manager</text>
+                        <text x="760" y="378" font-size="17" fill="#6248b1" font-weight="500" font-style="italic">Strategy × data</text>
+                    </g>
+                    <g text-anchor="middle">
+                        <text x="881" y="25" font-size="17" fill="#0066cc" font-weight="550">2022–24</text>
+                        <text x="881" y="50" font-size="19" fill="#1d2939" font-weight="650" letter-spacing="-.42">Senior Business</text>
+                        <text x="881" y="75" font-size="19" fill="#1d2939" font-weight="650" letter-spacing="-.42">Analyst</text>
+                        <text x="881" y="99" font-size="17" fill="#46566b" font-weight="400">Growth · large projects</text>
+                    </g>
+                    <g text-anchor="middle">
+                        <text x="1024" y="254" font-size="17" fill="#0066cc" font-weight="550">2024–26</text>
+                        <text x="1024" y="279" font-size="19" fill="#1d2939" font-weight="650" letter-spacing="-.42">Storytelling ×</text>
+                        <text x="1024" y="304" font-size="19" fill="#1d2939" font-weight="650" letter-spacing="-.42">Senior Program Manager</text>
+                        <text x="1024" y="328" font-size="17" fill="#46566b" font-weight="400">at a $1B scale</text>
+                    </g>
+                    <g text-anchor="end">
+                        <text x="1182" y="17" font-size="17" fill="#6248b1" font-weight="550">2026–present</text>
+                        <text x="1182" y="42" font-size="26" fill="#6248b1" font-weight="650" letter-spacing="-.42">Generalist</text>
                     </g>
                     <path d="M40 491H1160 M120 485V491 M280 485V491 M440 485V491 M600 485V491 M760 485V491 M920 485V491 M1080 485V491" stroke="#94a8bf" stroke-width="1.5"/>
                     <path d="M40 480V493 M200 480V493 M360 480V493 M520 480V493 M680 480V493 M840 480V493 M1000 480V493 M1160 480V493" stroke="#607a99" stroke-width="1.75"/>
@@ -2673,57 +2702,55 @@
                     </g>
                 </svg>
                 <div class="hvm-sequence">
-                    <!-- The mobile rail uses 5rem per year, the same spacing as the list rows. -->
-                    <svg class="hvm-rail" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 1280" fill="none" aria-hidden="true" focusable="false">
-                        <path stroke="#adc0d6" d="M38 80V1200 M38 160h4 M38 320h4 M38 480h4 M38 640h4 M38 800h4 M38 960h4 M38 1120h4"/>
-                        <path stroke="#607a99" stroke-width="1.5" d="M36 80h8 M36 240h8 M36 400h8 M36 560h8 M36 720h8 M36 880h8 M36 1040h8 M36 1200h8"/>
+                    <!-- The mobile rail uses 8rem per year, the same spacing as the list rows. -->
+                    <svg class="hvm-rail" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 2048" fill="none" aria-hidden="true" focusable="false">
+                        <path stroke="#adc0d6" d="M38 128V1920 M38 256h4 M38 512h4 M38 768h4 M38 1024h4 M38 1280h4 M38 1536h4 M38 1792h4"/>
+                        <path stroke="#607a99" stroke-width="1.5" d="M36 128h8 M36 384h8 M36 640h8 M36 896h8 M36 1152h8 M36 1408h8 M36 1664h8 M36 1920h8"/>
                         <g fill="#46566b" font-size="13" text-anchor="end" font-weight="550">
-                            <text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="85">2012</text><text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="245">2014</text>
-                            <text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="405">2016</text><text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="565">2018</text>
-                            <text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="725">2020</text><text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="885">2022</text>
-                            <text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="1045">2024</text><text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="1205">2026</text>
+                        <text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="133">2012</text>
+                        <text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="389">2014</text>
+                        <text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="645">2016</text>
+                        <text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="901">2018</text>
+                        <text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="1157">2020</text>
+                        <text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="1413">2022</text>
+                        <text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="1669">2024</text>
+                        <text x="33" textLength="30" lengthAdjust="spacingAndGlyphs" y="1925">2026</text>
                         </g>
                         <defs>
-                            <linearGradient id="hvm-rise" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop stop-color="#0066cc"/><stop offset="1" stop-color="#7055c4"/>
-                            </linearGradient>
-                            <path id="hvm-filament" d="M62 80 C89 230 35 320 56 453 S95 651 61 765 S92 1000 64 1200"/>
-                        </defs>
-                        <g stroke="#659dd8" stroke-width=".9" opacity=".42">
-                            <use href="#hvm-filament"/><use href="#hvm-filament" x="2"/><use href="#hvm-filament" x="4"/>
+                                                    <linearGradient id="hvm-rise" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                        <stop stop-color="#0066cc"/><stop offset="1" stop-color="#7055c4"/>
+                                                    </linearGradient>
+                                                    <path id="hvm-filament" d="M62 80 C89 230 35 320 56 453 S95 651 61 765 S92 1000 64 1200"/>
+                                                </defs>
+                                                <g transform="scale(1 1.6)"><g stroke="#659dd8" stroke-width=".9" opacity=".42">
+                                                    <use href="#hvm-filament"/><use href="#hvm-filament" x="2"/><use href="#hvm-filament" x="4"/>
+                                                </g>
+                                                <g stroke="#9e89df" stroke-width=".9" opacity=".46">
+                                                    <path d="M62 80C30 208 81 359 73 478S48 612 65 763S39 1073 64 1200"/>
+                                                    <path d="M62 80C37 208 86 359 75 478S42 612 62 763S47 1073 64 1200"/>
+                                                    <path d="M62 80C43 208 91 359 77 478S36 612 59 763S55 1073 64 1200"/>
+                                                </g>
                         </g>
-                        <g stroke="#9e89df" stroke-width=".9" opacity=".46">
-                            <path d="M62 80C30 208 81 359 73 478S48 612 65 763S39 1073 64 1200"/>
-                            <path d="M62 80C37 208 86 359 75 478S42 612 62 763S47 1073 64 1200"/>
-                            <path d="M62 80C43 208 91 359 77 478S36 612 59 763S55 1073 64 1200"/>
-                        </g>
-                        <path stroke="url(#hvm-rise)" stroke-width="2.9" d="M62 80 Q72 160 67 240 C63 332 50 403 61 480 Q65 520 67 560 T69 640 C68 706 60 740 59 800 Q58 835 61 880 T66 1040 Q68 1130 64 1200"/>
-                        <g stroke="#8ba6c6" stroke-width="1.25">
-                            <path d="M70 80H87 M75 240H87 M75 560H87 M77 640H87 M75 644C82 651 78 710 87 710 M66 797L87 788 M68 883L87 895 M74 1040H87 M83 1200H87"/>
-                        </g>
-                        <path d="M77 400H84V480H77 M76 817C90 826 90 854 76 863 M77 856L76 863L83 864" stroke="#7055c4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <g fill="white" stroke="#1666bd" stroke-width="2.5">
-                            <circle cx="62" cy="80" r="5.2"/><circle cx="67" cy="240" r="5.2"/>
-                            <circle cx="67" cy="560" r="5.2"/><circle cx="69" cy="640" r="5.2"/>
-                            <circle cx="59" cy="800" r="5.2"/><circle cx="61" cy="880" r="5.2"/>
-                            <circle cx="66" cy="1040" r="5.2"/>
-                        </g>
-                        <circle cx="62" cy="80" r="2" fill="#1666bd"/>
-                        <circle cx="64" cy="1200" r="16" stroke="#b9afe5" fill="#7055c4" fill-opacity=".1"/>
-                        <circle cx="64" cy="1200" r="7" fill="#7055c4" stroke="#fff" stroke-width="2.5"/>
+                        <path stroke="url(#hvm-rise)" stroke-width="2.9" d="M62 128 C62 256 67 256 67 384 C67 512 57 512 57 640 C57 768 67 768 67 896 C67 960 69 960 69 1024 C69 1088 64 1088 64 1152 C64 1216 59 1216 59 1280 C59 1344 61 1344 61 1408 C61 1536 66 1536 66 1664 C66 1792 64 1792 64 1920"/>
+                        <path stroke="#8ba6c6" stroke-width="1.5" d="M70 128H87 M75 384H87 M67 896C79 896 76 848 87 848 M67 896C79 896 76 944 87 944 M69 1024Q77 1024 87 1040 M72 1152H87 M67 1280H87 M69 1408H87 M74 1664H87 M82 1920H87"/>
+                        <path d="M77 640H84V768H77" stroke="#7055c4" stroke-width="1.5"/>
+                        <g fill="white" stroke="#1666bd" stroke-width="2.5"><circle cx="62" cy="128" r="5.2"/><circle cx="67" cy="384" r="5.2"/><circle cx="67" cy="896" r="5.2"/><circle cx="69" cy="1024" r="5.2"/><circle cx="64" cy="1152" r="5.2"/><circle cx="59" cy="1280" r="5.2"/><circle cx="61" cy="1408" r="5.2"/><circle cx="66" cy="1664" r="5.2"/></g>
+                        <circle cx="62" cy="128" r="2" fill="#1666bd"/>
+                        <circle cx="64" cy="1920" r="16" stroke="#b9afe5" fill="#7055c4" fill-opacity=".1"/>
+                        <circle cx="64" cy="1920" r="7" fill="#7055c4" stroke="#fff" stroke-width="2.5"/>
                     </svg>
                     <ol role="list" aria-label="Skill trajectory from 2012 to 2026">
-                        <li style="--hvm-row:1/3"><span>Approx. 2012–14</span><b>Classes 10–12</b><small>PCM + Economics</small></li>
-                        <li style="--hvm-row:3/5"><span>2014–18</span><b>Mechanical Engineering</b><small>I also worked on social events.</small></li>
-                        <li style="--hvm-row:6/7" class="hvm-parallel"><span>2016–17</span><b>Startup work</b></li>
-                        <li style="--hvm-row:7/9"><span>2018</span><b>B2B sales</b></li>
-                        <li style="--hvm-row:8/10"><span>2019</span><b>Internship</b></li>
-                        <li style="--hvm-row:9/11;--hvm-offset:-.625rem"><span>2019–21</span><b>Operations management</b></li>
-                        <li style="--hvm-row:10/12;--hvm-offset:-.75rem"><span>2021–22</span><b>Strategy roles</b></li>
-                        <li style="--hvm-row:11/12" class="hvm-bridge" aria-label="Strategy × data, a transition into data analysis">Strategy × data</li>
-                        <li style="--hvm-row:11/13;--hvm-offset:.9375rem"><span>2022–24</span><b>Senior Business Analyst</b></li>
-                        <li style="--hvm-row:13/15"><span>2024–26</span><b>Storytelling ×<br>Senior Program Manager</b><small>at a $1B scale</small></li>
-                        <li style="--hvm-row:15/17"><span>From 2026</span><b>Generalist</b></li>
+                        <li style="--hvm-row:1/3;--hvm-offset:0rem"><span>Approx. 2012–14</span><b>Classes 10–12</b><small>PCM + Economics</small></li>
+                        <li style="--hvm-row:3/5;--hvm-offset:0rem"><span>2014–18</span><b>Mechanical Engineering</b><small>I also worked on social events.</small></li>
+                        <li class="hvm-parallel" style="--hvm-row:5/7;--hvm-offset:4rem"><span>2016–17</span><b>Startup work</b><small>During engineering</small></li>
+                        <li style="--hvm-row:7/9;--hvm-offset:-3rem"><span>2018–19</span><b>B2B sales</b></li>
+                        <li style="--hvm-row:7/9;--hvm-offset:3rem"><span>2018</span><b>Internship</b></li>
+                        <li style="--hvm-row:8/10;--hvm-offset:1rem"><span>2019–20</span><b>Operations management</b></li>
+                        <li style="--hvm-row:9/11;--hvm-offset:0rem"><span>2020–21</span><b>Category manager</b></li>
+                        <li style="--hvm-row:10/12;--hvm-offset:0rem"><span>2021–22</span><b>Senior Category Manager</b><small class="hvm-transition">Strategy × data</small></li>
+                        <li style="--hvm-row:11/13;--hvm-offset:0rem"><span>2022–24</span><b>Senior Business Analyst</b><small>Growth · large projects</small></li>
+                        <li style="--hvm-row:13/15;--hvm-offset:0rem"><span>2024–26</span><b>Storytelling ×<br>Senior Program Manager</b><small>at a $1B scale</small></li>
+                        <li style="--hvm-row:15/17;--hvm-offset:0rem"><span>2026–present</span><b>Generalist</b></li>
                     </ol>
                 </div>
                 <div class="hvm-summary">
