@@ -2117,6 +2117,28 @@
         section[id] { scroll-margin-top: 80px; }
         a:focus-visible, button:focus-visible, .chrono-node:focus-visible { outline: 2px solid #4da8ff; outline-offset: 5px; }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal, .section-title .word { opacity: 1 !important; transform: none !important; transition: none !important; } }
+    /* Editorial light palette */
+        :root { --bg-primary: #f7f9fc; --bg-secondary: #eaf1f9; --bg-card: #ffffff; --text-primary: #1d2939; --text-secondary: #46566b; --text-muted: #607084; --accent: #0066cc; --accent-glow: transparent; --gradient-1: linear-gradient(135deg, #0066cc, #7055c4); --gradient-2: linear-gradient(135deg, #245f99, #7055c4); --gradient-3: linear-gradient(135deg, #1d2939, #52677f); --font-heading: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; --font-body: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; --border-subtle: rgba(29, 41, 57, 0.12); }
+        body::after, .cursor-dot, .cursor-ring, #particles-canvas, .hero-grid, .glitch-layer { display: none !important; }
+        @media (pointer: fine) { *, *::before, *::after { cursor: auto !important; } a, button, .chrono-node { cursor: pointer !important; } }
+        nav, nav.scrolled { background: rgba(247, 249, 252, 0.82); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(29, 41, 57, 0.08); }
+        .nav-logo, .nav-links a { color: #1d2939; }
+        .hero { background: radial-gradient(ellipse at 50% 20%, #dbeafa 0%, transparent 52%), linear-gradient(145deg, #f4f8ff, #eeeaf9); }
+        .hero h1 { font-family: var(--font-heading); font-style: normal; font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.04em; }
+        .hero-badge { background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(29, 41, 57, 0.1); color: #46566b; }
+        .btn-primary { background: #0066cc; color: #fff; }
+        .btn-primary:hover { background: #0055aa; color: #fff; }
+        .btn-secondary { border-color: #0066cc; color: #0066cc; }
+        .btn-secondary:hover { background: rgba(0, 102, 204, 0.08); border-color: #0055aa; color: #0055aa; }
+        .stat-card, .chrono-card, [class$="-card"] { background: #fff; border-color: rgba(29, 41, 57, 0.08); box-shadow: 0 14px 40px rgba(44, 60, 90, 0.07); }
+        .chrono-line { background: rgba(29, 41, 57, 0.16); }
+        .chrono-line-fill { background: #6b8cad; }
+        .chrono-dot-wrap { background: #fff; border-color: rgba(29, 41, 57, 0.2); }
+        .chrono-logo.invert { filter: none; }
+        .chrono-node:focus-visible { outline: none; }
+        .chrono-node:focus-visible .chrono-dot-wrap { outline: 2px solid #1d2939; outline-offset: 4px; }
+        .section-title { letter-spacing: -0.035em; line-height: 1.08; }
+        
     </style>
 </head>
 <body>
@@ -2722,8 +2744,8 @@
                 loader.classList.add('phase-zoom');
                 document.body.classList.add('loaded');
                 initHeroLetters();
-            }, 2800);
-            setTimeout(() => loader.remove(), 4000);
+            }, 100);
+            setTimeout(() => loader.remove(), 1300);
         });
 
         // ========================================
