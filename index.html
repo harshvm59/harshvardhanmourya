@@ -2433,6 +2433,25 @@
             .mobile-quick-nav a[aria-current="location"] { outline: 2px solid Highlight; outline-offset: -2px; }
         }
         @media print { .mobile-quick-nav { display: none; } }
+
+        /* Project captures */
+        #projects .project-visual { margin: 0 0 1.15rem; min-width: 0; }
+        #projects .project-visual-frame {
+            aspect-ratio: 3 / 2; overflow: hidden; border-radius: 14px;
+            background: #eef3fa; border: 1px solid #d9e2ed;
+        }
+        #projects .project-visual img { display: block; width: 100%; height: 100%; object-fit: contain; }
+        #projects .project-visual--vault .project-visual-frame { background: #0c0c0c; border-color: #252525; }
+        #projects .project-visual--powerup .project-visual-frame { background: #102a3b; border-color: #243d50; }
+        #projects .project-visual--photo img { object-fit: cover; object-position: 50% 17%; }
+        #projects .project-visual figcaption {
+            margin-top: .5rem; color: var(--text-muted); font-size: .8125rem;
+            line-height: 1.4; font-weight: 500;
+        }
+        @media (min-width: 769px) {
+            #projects .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            #projects .project-card, #projects .project-card:nth-child(-n+2) { grid-column: auto; }
+        }
     </style>
 </head>
 <body>
@@ -3143,12 +3162,15 @@
             <div class="reveal">
                 <div class="section-label">Projects & Cool Stuff</div>
                 <h2 class="section-title">Things I've built &amp; done.</h2>
-                <p class="section-desc">From race cars to podcasts to mentoring &mdash; building never stops.</p>
+                <p class="section-desc">From race cars to interviews &mdash; building never stops.</p>
             </div>
             <div class="projects-grid">
                 <div class="project-card tilt-card reveal">
                     <div class="tilt-shine"></div>
-                    <div class="project-icon" style="background:rgba(255,255,255,0.06);">&#129302;</div>
+                    <figure class="project-visual project-visual--screen project-visual--portfolio">
+                        <div class="project-visual-frame"><img src="projects/portfolio-homepage.webp" width="1948" height="1284" loading="lazy" decoding="async" alt="Portfolio homepage showing Harsh Vardhan Mourya and the journey and contact buttons"></div>
+                        <figcaption>Portfolio homepage capture</figcaption>
+                    </figure>
                     <h3>This Website &mdash; AI Built</h3>
                     <p>
                         This entire portfolio was built using AI (Claude Code) &mdash; from the cinematic HVM loader to every section, animation, and interaction. Zero templates, zero frameworks, pure HTML/CSS/JS.
@@ -3160,7 +3182,10 @@
                 </div>
                 <div class="project-card tilt-card reveal golden-card">
                     <div class="tilt-shine"></div>
-                    <div class="project-icon" style="background:rgba(255,195,0,0.10);">&#128176;</div>
+                    <figure class="project-visual project-visual--screen project-visual--vault">
+                        <div class="project-visual-frame"><img src="projects/vault-demo-dashboard.webp" width="2048" height="1142" loading="lazy" decoding="async" alt="Vault demo dashboard with financial summaries and charts"></div>
+                        <figcaption>Vault dashboard · demo</figcaption>
+                    </figure>
                     <h3>Vault by HVM &mdash; Finance Tracker</h3>
                     <p>
                         A personal finance tracker I built to manage expenses, track savings, and visualize spending patterns. Clean UI, smart categorization, and full control over your money data.
@@ -3172,7 +3197,10 @@
                 </div>
                 <div class="project-card tilt-card reveal">
                     <div class="tilt-shine"></div>
-                    <div class="project-icon racing">&#127946;</div>
+                    <figure class="project-visual project-visual--photo project-visual--supra">
+                        <div class="project-visual-frame"><img src="projects/supra-2018-harsh.webp" width="1568" height="1410" loading="lazy" decoding="async" alt="Harsh seated beside the student race car"></div>
+                        <figcaption>Formula Student · Harsh’s Instagram</figcaption>
+                    </figure>
                     <h3>Formula Student Race Car</h3>
                     <p>
                         Led a 25-member team at NIT Raipur to design and build an F1-style race car from scratch for the national SUPRA competition. Managed everything &mdash; engineering, sponsorships, PR, and tight deadlines.
@@ -3180,8 +3208,11 @@
                 </div>
                 <div class="project-card tilt-card reveal">
                     <div class="tilt-shine"></div>
-                    <div class="project-icon podcast">&#127908;</div>
-                    <h3>YouTube Podcast</h3>
+                    <figure class="project-visual project-visual--screen project-visual--powerup">
+                        <div class="project-visual-frame"><img src="projects/powerup-interview-tile.webp" width="742" height="414" loading="lazy" decoding="async" alt="PowerUp Money interview thumbnail featuring Harsh"></div>
+                        <figcaption>PowerUp Money · interview featuring Harsh</figcaption>
+                    </figure>
+                    <h3>PowerUp Money Interview</h3>
                     <p>
                         Conversations about career, tech, and everything in between. Real talk, no fluff &mdash; sharing what I've learned from building, failing, and figuring things out.
                     </p>
@@ -3190,14 +3221,7 @@
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M7 7h10v10"/></svg>
                     </a>
                 </div>
-                <div class="project-card tilt-card reveal">
-                    <div class="tilt-shine"></div>
-                    <div class="project-icon ngo">&#128170;</div>
-                    <h3>DRISTI NGO &mdash; Mentor</h3>
-                    <p>
-                        Volunteered as a trainer at DRISTI, mentoring high school students on career development. Because someone once helped me figure things out too, and it's only right to pay it forward.
-                    </p>
-                </div>
+
             </div>
         </div>
     </section>
