@@ -2325,6 +2325,114 @@
                 letter-spacing: -.015em;
             }
         }
+
+        /* Compact mobile timeline */
+        .mobile-eras { display: none; }
+        @media not all and (min-width: 60em) {
+            #experience .hvm-trajectory .hvm-sequence { display: none; }
+            #experience .hvm-trajectory .mobile-eras {
+                display: grid; gap: .65rem; margin: 1.5rem 0;
+            }
+            #experience .mobile-eras .era-panel {
+                border: 1px solid #cbd8ea; border-radius: 16px;
+                background: var(--bg-card); overflow: hidden;
+            }
+            #experience .mobile-eras .era-panel[open] { border-color: #9ab6dd; }
+            #experience .mobile-eras summary {
+                display: flex; align-items: center; justify-content: space-between;
+                gap: .75rem; padding: 1rem; min-height: 64px; cursor: pointer;
+                list-style: none;
+            }
+            #experience .mobile-eras summary::-webkit-details-marker { display: none; }
+            #experience .mobile-eras summary::after {
+                content: '+'; flex: none; width: 28px; height: 28px;
+                display: grid; place-items: center; border-radius: 50%;
+                background: #eaf1fc; color: #174e96; font-size: 1.2rem;
+            }
+            #experience .mobile-eras details[open] summary::after { content: '−'; }
+            #experience .mobile-eras summary small { display: block; color: #245da5; font-size: .85rem; }
+            #experience .mobile-eras summary strong { display: block; font-size: 1.05rem; }
+            #experience .hvm-trajectory .mobile-eras ol { display: block; margin: 0 1rem 1rem; padding: .25rem 0 0 .85rem; border-left: 2px solid #c3b6ea; list-style: none; }
+            #experience .hvm-trajectory .mobile-eras li { position: static; padding: .55rem 0; margin: 0; }
+            #experience .mobile-eras .era-panel:not(:last-child) li:last-child b,
+            #experience .mobile-eras .era-panel:last-child li:not(:last-child) b { color: inherit; font-size: inherit; }
+            #experience .mobile-eras .expand-eras {
+                justify-self: end; min-height: 44px; padding: .4rem .8rem;
+                border: 1px solid #bdcce3; border-radius: 12px;
+                color: #174e96; background: white; cursor: pointer;
+            }
+            #experience .mobile-eras .expand-eras[hidden] { display: none; }
+            #experience .mobile-eras :is(summary,button):focus-visible {
+                outline: 2px solid #245da5; outline-offset: -3px;
+            }
+        }
+        @media (forced-colors: active) and (min-width: 60em) {
+            #experience .hvm-trajectory .mobile-eras { display: none; }
+        }
+
+        /* Mobile contact links and quick navigation */
+        .mobile-quick-nav { display: none; }
+        @media screen and (max-width: 768px) {
+            html { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+            body { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+            #connect .connect-socials {
+                display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: .55rem; width: min(100%, 28rem); margin-inline: auto;
+                align-items: stretch;
+            }
+            #connect .connect-social-link {
+                min-width: 0; min-height: 48px; padding: .65rem .7rem;
+                justify-content: flex-start; gap: .55rem; border-radius: 13px;
+                font-size: .875rem; color: #243d62; background: #f7f9fc;
+                border: 1px solid #d7e1ee; overflow-wrap: anywhere;
+            }
+            #connect .connect-social-link svg { width: 20px; height: 20px; flex: none; }
+            #connect .connect-social-link[href="mailto:nitrharsh@gmail.com"] { display: none; }
+            #connect .connect-social-link[href^="https://topmate.io/"] {
+                grid-column: 1 / -1; justify-content: center;
+            }
+            .mobile-quick-nav {
+                display: block; position: fixed; z-index: 990; inset: auto 0 0;
+                background: #fff; border-top: 1px solid #dce4ef;
+                box-shadow: 0 -4px 20px rgb(35 56 91 / 7%);
+                padding: 5px max(10px, env(safe-area-inset-right, 0px))
+                    calc(5px + env(safe-area-inset-bottom, 0px))
+                    max(10px, env(safe-area-inset-left, 0px));
+            }
+            .mobile-quick-nav .quick-links {
+                display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 4px; max-width: 34rem; margin: 0 auto;
+            }
+            .mobile-quick-nav a {
+                display: flex; flex-direction: column; align-items: center;
+                justify-content: center; gap: 3px; min-width: 0; min-height: 54px;
+                border-radius: 12px; color: #45546b; text-decoration: none;
+                font: 600 .75rem/1.2 var(--font-body);
+            }
+            .mobile-quick-nav a svg {
+                width: 22px; height: 22px; fill: none; stroke: currentColor;
+                stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+            }
+            .mobile-quick-nav a[aria-current="location"] {
+                color: #164a95; background: #eaf0fc; box-shadow: inset 0 0 0 1px #c9d8f1;
+            }
+            .mobile-quick-nav a:focus-visible, #connect .connect-social-link:focus-visible {
+                outline: 2px solid #174f9b; outline-offset: 2px;
+            }
+            :is(a, button, summary, [tabindex]):focus-visible {
+                scroll-margin-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+            }
+            @media (prefers-reduced-motion: no-preference) {
+                .mobile-quick-nav a { transition: background-color .18s, color .18s; }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .mobile-quick-nav a { transition: none; }
+            }
+        }
+        @media (forced-colors: active) and (max-width: 768px) {
+            .mobile-quick-nav a[aria-current="location"] { outline: 2px solid Highlight; outline-offset: -2px; }
+        }
+        @media print { .mobile-quick-nav { display: none; } }
     </style>
 </head>
 <body>
@@ -2355,7 +2463,7 @@
     </nav>
 
     <!-- HERO SECTION -->
-    <section class="hero" id="hero">
+    <section class="hero" id="hero" tabindex="-1">
         <div class="container hero-content">
             <div class="hero-badge">
                 <span class="dot"></span>
@@ -2645,7 +2753,7 @@
     </section>
 
     <!-- INTERACTIVE CHRONOLOGY / JOURNEY -->
-    <section id="experience">
+    <section id="experience" tabindex="-1">
         <div class="container">
             <div class="reveal">
                 <div class="section-label">The Full Story</div>
@@ -2930,7 +3038,9 @@
                         <li style="--hvm-row:11/13;--hvm-offset:0rem"><span>2024–26</span><b>Storytelling ×<br>Senior Program Manager</b><small>at a $1B scale</small></li>
                         <li style="--hvm-row:13/15;--hvm-offset:0rem"><span>2026–present</span><b>Generalist</b><small>AI problem solver</small></li>
                     </ol>
-                </div>
+                </div><div class="mobile-eras" role="group" aria-label="Skill trajectory eras"><button type="button" class="expand-eras" aria-controls="mobile-era-1 mobile-era-2 mobile-era-3" hidden>Expand all</button><details class="era-panel" id="mobile-era-1" ><summary><span><small>2014–18</small><strong>Engineering + startups</strong></span></summary><ol><li style="--hvm-row:1/3;--hvm-offset:0rem"><span>2014–18</span><b>Mechanical Engineering</b><small>Built Formula One race car</small><small>Marketing</small><small>Learned sales</small><small>Worked on social events</small></li><li class="hvm-parallel" style="--hvm-row:3/5;--hvm-offset:4rem"><span>2016–17</span><b>Startup work</b><small>During engineering</small></li></ol></details><details class="era-panel" id="mobile-era-2" ><summary><span><small>2018–22</small><strong>Sales to category</strong></span></summary><ol><li style="--hvm-row:5/7;--hvm-offset:-3rem"><span>2018–19</span><b>B2B sales</b></li><li style="--hvm-row:5/7;--hvm-offset:3rem"><span>2018</span><b>Internship</b></li><li style="--hvm-row:6/8;--hvm-offset:1rem"><span>2019–20</span><b>Operations management</b></li><li style="--hvm-row:7/9;--hvm-offset:0rem"><span>2020–21</span><b>Category manager</b></li><li style="--hvm-row:8/10;--hvm-offset:0rem"><span>2021–22</span><b>Senior Category Manager</b><small class="hvm-transition">Strategy × data</small></li></ol></details><details class="era-panel" id="mobile-era-3" open><summary><span><small>2022–present</small><strong>Analytics to Generalist</strong></span></summary><ol><li style="--hvm-row:9/11;--hvm-offset:4rem"><span>2022–24</span><b>Senior Business Analyst</b>
+                            <small class="hvm-analytics">Predictive &amp; user analytics.</small>
+                        </li><li style="--hvm-row:11/13;--hvm-offset:0rem"><span>2024–26</span><b>Storytelling ×<br>Senior Program Manager</b><small>at a $1B scale</small></li><li style="--hvm-row:13/15;--hvm-offset:0rem"><span>2026–present</span><b>Generalist</b><small>AI problem solver</small></li></ol></details></div>
                 <div class="hvm-summary">
                     <span class="hvm-row-label" aria-hidden="true">Journey phases</span>
                     <div class="hvm-phases" role="list" aria-label="Journey phases">
@@ -3028,7 +3138,7 @@
     </section>
 
     <!-- PROJECTS / COOL STUFF -->
-    <section id="projects">
+    <section id="projects" tabindex="-1">
         <div class="container">
             <div class="reveal">
                 <div class="section-label">Projects & Cool Stuff</div>
@@ -3188,7 +3298,7 @@
     </section>
 
     <!-- CONNECT / FOOTER -->
-    <section class="connect" id="connect">
+    <section class="connect" id="connect" tabindex="-1">
         <div class="container">
             <div class="reveal">
                 <div class="section-label">Let's Connect</div>
@@ -3240,6 +3350,9 @@
             <button hidden type="button" id="namePlayback">Pause name motion</button>
         </div>
     </footer>
+
+    <nav class="mobile-quick-nav" aria-label="Quick navigation"><div class="quick-links"><a href="#hero"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg><span>Home</span></a><a href="#experience"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h5"/></svg><span>Journey</span></a><a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Projects</span></a><a href="#connect"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span>Contact</span></a></div></nav>
+
 
     <script id="namePlaybackScript">
     (() => {
@@ -3925,5 +4038,64 @@
     })();
     </script>
 
+<script>
+    (() => {
+        const root = document.querySelector('.mobile-eras');
+        if (!root) return;
+        const button = root.querySelector('button');
+        const panels = [...root.querySelectorAll('details')];
+        function sync() {
+            const allOpen = panels.every(p => p.open);
+            button.textContent = allOpen ? 'Collapse all' : 'Expand all';
+            button.setAttribute('aria-expanded', String(allOpen));
+        }
+        button.addEventListener('click', () => {
+            const open = !panels.every(p => p.open);
+            panels.forEach(p => { p.open = open; });
+            sync();
+        });
+        panels.forEach(p => p.addEventListener('toggle', sync));
+        sync();
+        button.hidden = false;
+    })();
+    </script>
+    <script>
+    (() => {
+        const nav = document.querySelector('.mobile-quick-nav');
+        if (!nav) return;
+        const links = [...nav.querySelectorAll('a')];
+        const groups = [
+            ['hero', 'about'], ['experience'], ['sidehustles', 'projects', 'testimonials'], ['connect']
+        ];
+        const sections = groups.map(ids => ids.map(id => document.getElementById(id)));
+        const mobile = window.matchMedia("(max-width: 768px)");
+        let pending = false;
+        function update() {
+            pending = false;
+            if (!mobile.matches) return;
+            const line = Math.max(165, Math.min(window.innerHeight * .25, 220));
+            let active = 0;
+            sections.forEach((group, index) => {
+                if (group.some(section => section && section.getBoundingClientRect().top <= line)) active = index;
+            });
+            const doc = document.documentElement;
+            if (doc.scrollHeight > window.innerHeight + 2 &&
+                window.scrollY + window.innerHeight >= doc.scrollHeight - 2) active = links.length - 1;
+            links.forEach((link, index) => {
+                if (index === active) {
+                    if (link.getAttribute('aria-current') !== 'location') link.setAttribute('aria-current', 'location');
+                } else if (link.hasAttribute('aria-current')) link.removeAttribute('aria-current');
+            });
+        }
+        function schedule() {
+            if (mobile.matches && !pending) { pending = true; requestAnimationFrame(update); }
+        }
+        window.addEventListener('scroll', schedule, { passive: true });
+        window.addEventListener('resize', schedule);
+        window.addEventListener('hashchange', schedule);
+        window.addEventListener('pageshow', schedule);
+        update();
+    })();
+    </script>
 </body>
 </html>
