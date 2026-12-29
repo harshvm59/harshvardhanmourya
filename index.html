@@ -2764,8 +2764,8 @@
                     </div>
                     <div class="stat-card tilt-card">
                         <div class="tilt-shine"></div>
-                        <div class="stat-number" data-target="3" data-suffix="pp">3pp</div>
-                        <div class="stat-label">Market Share Moved</div>
+                        <div class="stat-number" style="font-size: 1.5rem;">Improved</div>
+                        <div class="stat-label">City Market Share</div>
                     </div>
                 </div>
             </div>
@@ -2874,11 +2874,11 @@
                     <div class="chrono-card" data-era="zomato">
                         <div class="chrono-card-label">ZOMATO &middot; 2022-PRESENT</div>
                         <div class="chrono-card-title">Billion-Dollar Brands. City-Level Impact.</div>
-                        <p>Working with the biggest brands in India, scaling them from 10x to 2000x. Built GTM strategies end-to-end, moved city market share by 3 percentage points. Created in-app promo strategies, worked on P&amp;L initiatives, and shipped data-driven projects impacting millions.</p>
+                        <p>Working with the biggest brands in India, scaling them from x to 10x. Built GTM strategies end-to-end, improved city market share. Created in-app promo strategies, worked on P&amp;L initiatives, and shipped data-driven projects impacting millions.</p>
                         <div class="timeline-tags" style="margin-top:12px;">
-                            <span class="timeline-tag">Brand Scaling (10x&rarr;2000x)</span>
+                            <span class="timeline-tag">Brand Scaling (x&rarr;10x)</span>
                             <span class="timeline-tag">GTM Strategy</span>
-                            <span class="timeline-tag">Market Share +3pp</span>
+                            <span class="timeline-tag">Improved City Market Share</span>
                             <span class="timeline-tag">Data-Driven Projects</span>
                         </div>
                     </div>
@@ -3766,7 +3766,7 @@
             }
             tick(state.start);
         }
-        onApproach('.stat-number', animateCounter);
+        onApproach('.stat-number[data-target]', animateCounter);
         for (const event of ['keydown', 'pointerdown', 'touchstart', 'wheel']) {
             window.addEventListener(event, settleTyping, { capture: true, passive: true });
         }
